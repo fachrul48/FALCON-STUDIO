@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Halaman tidak ditemukan | Falcon Studio</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Cpath d='M16 5 26 26H5L16 5Z' fill='none' stroke='%23fafafa' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 14 21 24h-9l4-10Z' fill='%23fafafa'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    /* Gaya inline agar 404 tampil konsisten di path mana pun,
+       tanpa dependensi pada posisi relatif css/style.css. */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #0a0a0a;
+      --white: #fafafa;
+      --gray-400: #9a9a9a;
+      --gray-700: #3a3a3a;
+      --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+      --font-body: "Inter", system-ui, sans-serif;
+    }
+    body {
+      font-family: var(--font-body);
+      color: var(--white);
+      background: var(--black);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--white); color: var(--black); }
+    a { color: inherit; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -.01em;
+      text-decoration: none;
+      margin-bottom: 3.5rem;
+    }
+    .brand svg { color: var(--white); }
+    .brand-thin { font-weight: 500; color: var(--gray-400); }
+    .code {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(5rem, 18vw, 9rem);
+      line-height: 1;
+      letter-spacing: -.04em;
+      background: linear-gradient(180deg, var(--white) 0%, var(--gray-700) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(1.25rem, 3.5vw, 1.6rem);
+      margin: 1.25rem 0 .75rem;
+    }
+    p.lede {
+      color: var(--gray-400);
+      max-width: 32rem;
+      margin-bottom: 2.5rem;
+      line-height: 1.65;
+    }
+    .btn {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: .95rem;
+      text-decoration: none;
+      padding: .85rem 1.75rem;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--black);
+      transition: transform .2s cubic-bezier(0.22, 1, 0.36, 1), opacity .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+    footer {
+      position: fixed;
+      bottom: 1.5rem;
+      font-size: .8rem;
+      color: var(--gray-400);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+      .btn:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="brand" href="/index.html#hero" aria-label="Falcon Studio — kembali ke beranda">
+    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 3 29 29H3L16 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M16 13 22.5 25h-13L16 13Z" fill="currentColor"/>
+    </svg>
+    <span>Falcon<span class="brand-thin">Studio</span></span>
+  </a>
+
+  <div class="code" aria-hidden="true">404</div>
+  <h1>Halaman tidak ditemukan</h1>
+  <p class="lede">Sepertinya tautan yang kamu ikuti sudah pindah atau salah ketik. Semua yang kami bangun ada di satu halaman di bawah ini.</p>
+  <a class="btn" href="/index.html#hero">Kembali ke Beranda</a>
+
+  <footer>© 2026 Falcon Studio — Kendari, Indonesia</footer>
+</body>
+</html>

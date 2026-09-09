@@ -1,0 +1,98 @@
+# Falcon Studio — konfigurasi hosting Netlify
+# Situs ini static murni (tanpa build step): publish direktori root apa adanya.
+# Deploy: drag-drop folder ini ke app.netlify.com/drop, atau connect repo Git
+# dengan "Add build command" dikosongkan.
+
+[build]
+  # Tidak ada build command — file sudah siap saji.
+  publish = "."
+
+# ---------------------------------------------------------------------------
+# Security headers — berlaku untuk SEMUA respons.
+# Didefinisikan terakhir agar override atas aturan cache /* yang lebih awal
+# (Netlify memakai aturan header paling akhir yang cocok).
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-XSS-Protection = "1; mode=block"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = """
+      default-src 'self' fonts.googleapis.com fonts.gstatic.com plausible.io;
+      script-src 'self' 'unsafe-inline' plausible.io;
+      style-src 'self' 'unsafe-inline' fonts.googleapis.com;
+      font-src 'self' fonts.gstatic.com;
+      connect-src 'self' formspree.io plausible.io;
+      img-src 'self' data:;
+      frame-ancestors 'none';
+      base-uri 'self';
+      form-action 'self' https://formspree.io;
+      """
+
+# ---------------------------------------------------------------------------
+# Cache-control untuk aset statis: immutable + max-age 1 minggu.
+# (Etag/last-modified Netlify tetap menangani revalidasi bila file berubah.)
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, immutable"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, immutable"
+
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, immutable"
+
+[[headers]]
+  for = "/*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, immutable"
+
+[[headers]]
+  for = "/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, immutable"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, immutable"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, immutable"
+
+# ---------------------------------------------------------------------------
+# Redirects
+# ---------------------------------------------------------------------------
+# Root eksplisit -> index.html (Netlify menyajikan index.html secara default;
+# baris ini dokumentasi sekaligus jaminan perilaku yang sama).
+[[redirects]]
+  from = "/"
+  to = "/index.html"
+  status = 200
+  force = false
+
+# Fallback 404: path tak dikenal yang bukan file (mis. falconstudio.id/faq)
+# dilayani oleh 404.html bermerek, bukan error mentah host.
+# Catatan: situs ini 1 halaman + 2 halaman legal (privacy/terms) — TIDAK
+# diperlukan SPA catch-all ke index.html. Bila nanti pindah ke SPA, ganti
+# aturan di bawah dengan to = "/index.html" status = 200.
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
