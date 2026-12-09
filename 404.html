@@ -1,117 +1,123 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="no-js" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>404 — Halaman tidak ditemukan | Falcon Studio</title>
-  <meta name="robots" content="noindex">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Cpath d='M16 5 26 26H5L16 5Z' fill='none' stroke='%23fafafa' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 14 21 24h-9l4-10Z' fill='%23fafafa'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <style>
-    /* Gaya inline agar 404 tampil konsisten di path mana pun,
-       tanpa dependensi pada posisi relatif css/style.css. */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --black: #0a0a0a;
-      --white: #fafafa;
-      --gray-400: #9a9a9a;
-      --gray-700: #3a3a3a;
-      --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
-      --font-body: "Inter", system-ui, sans-serif;
-    }
-    body {
-      font-family: var(--font-body);
-      color: var(--white);
-      background: var(--black);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2rem 1.5rem;
-      -webkit-font-smoothing: antialiased;
-    }
-    ::selection { background: var(--white); color: var(--black); }
-    a { color: inherit; }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: .55rem;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: -.01em;
-      text-decoration: none;
-      margin-bottom: 3.5rem;
-    }
-    .brand svg { color: var(--white); }
-    .brand-thin { font-weight: 500; color: var(--gray-400); }
-    .code {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: clamp(5rem, 18vw, 9rem);
-      line-height: 1;
-      letter-spacing: -.04em;
-      background: linear-gradient(180deg, var(--white) 0%, var(--gray-700) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    h1 {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: clamp(1.25rem, 3.5vw, 1.6rem);
-      margin: 1.25rem 0 .75rem;
-    }
-    p.lede {
-      color: var(--gray-400);
-      max-width: 32rem;
-      margin-bottom: 2.5rem;
-      line-height: 1.65;
-    }
-    .btn {
-      display: inline-block;
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: .95rem;
-      text-decoration: none;
-      padding: .85rem 1.75rem;
-      border-radius: 999px;
-      background: var(--white);
-      color: var(--black);
-      transition: transform .2s cubic-bezier(0.22, 1, 0.36, 1), opacity .2s;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
-    footer {
-      position: fixed;
-      bottom: 1.5rem;
-      font-size: .8rem;
-      color: var(--gray-400);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .btn { transition: none; }
-      .btn:hover { transform: none; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halaman tidak ditemukan — Falcon Studio</title>
+<meta name="description" content="Halaman yang Anda cari tidak ditemukan. Kembali ke beranda Falcon Studio.">
+<link rel="canonical" href="https://falconstudio.id/404.html">
+<meta name="theme-color" content="#F5F5F7">
+<meta name="robots" content="noindex,follow">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('falcon-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.classList.remove('no-js');
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'dark' ? '#0D0D0D' : '#F5F5F7');
+  })();
+</script>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Falcon Studio">
+<meta property="og:title" content="Halaman tidak ditemukan — Falcon Studio">
+<meta property="og:description" content="Halaman yang Anda cari tidak ditemukan. Kembali ke beranda Falcon Studio.">
+<meta property="og:url" content="https://falconstudio.id/404.html">
+<meta property="og:image" content="https://falconstudio.id/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="brand" href="/index.html#hero" aria-label="Falcon Studio — kembali ke beranda">
-    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M16 3 29 29H3L16 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M16 13 22.5 25h-13L16 13Z" fill="currentColor"/>
-    </svg>
-    <span>Falcon<span class="brand-thin">Studio</span></span>
-  </a>
+<a class="skip-link" href="#main">Lewati ke konten</a>
 
-  <div class="code" aria-hidden="true">404</div>
-  <h1>Halaman tidak ditemukan</h1>
-  <p class="lede">Sepertinya tautan yang kamu ikuti sudah pindah atau salah ketik. Semua yang kami bangun ada di satu halaman di bawah ini.</p>
-  <a class="btn" href="/index.html#hero">Kembali ke Beranda</a>
+<div class="progress" aria-hidden="true">
+  <div class="progress-bar" data-progress></div>
+  <div class="progress-head" data-progress-head></div>
+</div>
 
-  <footer>© 2026 Falcon Studio — Kendari, Indonesia</footer>
+<header class="hd" data-hd>
+  <div class="hd-in">
+    <a href="index.html" class="logo" aria-label="Falcon Studio — beranda">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M12 2.5 21.5 21h-6.4L12 14.6 8.9 21H2.5L12 2.5Z" fill="currentColor"/></svg>
+      </span>
+      <span class="logo-text">Falcon Studio<small>Web · Sistem · Infra</small></span>
+    </a>
+    <nav class="links" aria-label="Navigasi utama">
+      <a href="index.html#layanan">Layanan</a>
+      <a href="index.html#portofolio">Portofolio</a>
+      <a href="index.html#harga">Harga</a>
+      <a href="index.html#proses">Cara Kerja</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="hd-right">
+      <button class="round" type="button" data-theme-toggle
+              data-to-dark="Ganti ke mode gelap" data-to-light="Ganti ke mode terang"
+              aria-label="Ganti ke mode gelap">
+        <span class="ic-moon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span>
+        <span class="ic-sun" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+      </button>
+      <a class="btn btn-green hd-cta" href="index.html#kontak">Konsultasi Gratis</a>
+      <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Buka menu">
+        <span class="mb-open" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+        <span class="mb-close" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+      </button>
+    </div>
+  </div>
+  <div class="menu" id="menu" data-menu hidden>
+    <div class="menu-links">
+      <a href="index.html#layanan">Layanan</a>
+      <a href="index.html#portofolio">Portofolio</a>
+      <a href="index.html#harga">Harga</a>
+      <a href="index.html#proses">Cara Kerja</a>
+      <a href="index.html#faq">FAQ</a>
+    </div>
+    <a class="btn btn-green" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20ingin%20bahas%20proyek." data-wa>Chat WhatsApp</a>
+    <div class="menu-foot">
+      <button class="menu-theme" type="button" data-theme-toggle data-to-dark="Mode gelap" data-to-light="Mode terang">
+        <span class="ic-moon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span>
+        <span class="ic-sun" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+        <span data-theme-label>Mode gelap</span>
+      </button>
+      <a href="privacy.html">Privasi</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="err-wrap">
+      <div>
+        <p class="err-code">4<span>0</span>4</p>
+        <h1>Halaman ini tidak ada.</h1>
+        <p>Mungkin tautannya salah ketik, atau halaman ini sudah dipindahkan. Tidak masalah — mari kembali ke jalur yang benar.</p>
+        <div class="cta-actions">
+          <a class="btn btn-green" href="index.html">Kembali ke beranda</a>
+          <a class="btn btn-ghost" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20menemukan%20tautan%20rusak%20di%20situs%20Anda." data-wa>Laporkan tautan rusak</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-bar">
+      <span>&copy; <span data-year>2026</span> Falcon Studio. Dibangun di Kendari.</span>
+      <div class="ft-bar-links">
+        <a href="privacy.html">Kebijakan Privasi</a>
+        <a href="terms.html">Ketentuan Layanan</a>
+        <a href="index.html">Beranda</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js" defer></script>
 </body>
 </html>

@@ -1,83 +1,152 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="no-js" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kebijakan Privasi — Falcon Studio</title>
-  <meta name="description" content="Kebijakan Privasi Falcon Studio — bagaimana kami mengumpulkan, menggunakan, dan melindungi data Anda.">
-  <meta property="og:title" content="Kebijakan Privasi — Falcon Studio">
-  <meta property="og:description" content="Bagaimana Falcon Studio mengumpulkan, menggunakan, dan melindungi data Anda.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://falconstudio.id/privacy.html">
-  <meta property="og:image" content="https://falconstudio.id/og-image.png">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Cpath d='M16 5 26 26H5L16 5Z' fill='none' stroke='%23fafafa' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 14 21 24h-9l4-10Z' fill='%23fafafa'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kebijakan Privasi — Falcon Studio</title>
+<meta name="description" content="Kebijakan Privasi Falcon Studio: bagaimana kami mengumpulkan, menggunakan, dan melindungi data Anda.">
+<link rel="canonical" href="https://falconstudio.id/privacy.html">
+<meta name="theme-color" content="#F5F5F7">
+<meta name="robots" content="index,follow">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('falcon-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.classList.remove('no-js');
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'dark' ? '#0D0D0D' : '#F5F5F7');
+  })();
+</script>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Falcon Studio">
+<meta property="og:title" content="Kebijakan Privasi — Falcon Studio">
+<meta property="og:description" content="Kebijakan Privasi Falcon Studio: bagaimana kami mengumpulkan, menggunakan, dan melindungi data Anda.">
+<meta property="og:url" content="https://falconstudio.id/privacy.html">
+<meta property="og:image" content="https://falconstudio.id/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Lewati ke konten</a>
+<a class="skip-link" href="#main">Lewati ke konten</a>
 
-  <header class="site-header" id="top">
-    <div class="container nav-wrap">
-      <a class="brand" href="index.html" aria-label="Falcon Studio — kembali ke beranda">
-        <svg class="brand-mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-          <path d="M16 3 29 29H3L16 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M16 13 22.5 25h-13L16 13Z" fill="currentColor"/>
-        </svg>
-        <span class="brand-name">Falcon<span class="brand-thin">Studio</span></span>
-      </a>
-      <nav class="site-nav" aria-label="Navigasi utama">
-        <a href="index.html#layanan">Layanan</a>
-        <a href="index.html#portofolio">Portofolio</a>
-        <a href="index.html#proses">Proses</a>
-        <a href="index.html#kontak">Kontak</a>
-      </nav>
+<div class="progress" aria-hidden="true">
+  <div class="progress-bar" data-progress></div>
+  <div class="progress-head" data-progress-head></div>
+</div>
+
+<header class="hd" data-hd>
+  <div class="hd-in">
+    <a href="index.html" class="logo" aria-label="Falcon Studio — beranda">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M12 2.5 21.5 21h-6.4L12 14.6 8.9 21H2.5L12 2.5Z" fill="currentColor"/></svg>
+      </span>
+      <span class="logo-text">Falcon Studio<small>Web · Sistem · Infra</small></span>
+    </a>
+    <nav class="links" aria-label="Navigasi utama">
+      <a href="index.html#layanan">Layanan</a>
+      <a href="index.html#portofolio">Portofolio</a>
+      <a href="index.html#harga">Harga</a>
+      <a href="index.html#proses">Cara Kerja</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <div class="hd-right">
+      <button class="round" type="button" data-theme-toggle
+              data-to-dark="Ganti ke mode gelap" data-to-light="Ganti ke mode terang"
+              aria-label="Ganti ke mode gelap">
+        <span class="ic-moon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span>
+        <span class="ic-sun" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+      </button>
+      <a class="btn btn-green hd-cta" href="index.html#kontak">Konsultasi Gratis</a>
+      <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Buka menu">
+        <span class="mb-open" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+        <span class="mb-close" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+      </button>
     </div>
-  </header>
+  </div>
+  <div class="menu" id="menu" data-menu hidden>
+    <div class="menu-links">
+      <a href="index.html#layanan">Layanan</a>
+      <a href="index.html#portofolio">Portofolio</a>
+      <a href="index.html#harga">Harga</a>
+      <a href="index.html#proses">Cara Kerja</a>
+      <a href="index.html#faq">FAQ</a>
+    </div>
+    <a class="btn btn-green" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20ingin%20bahas%20proyek." data-wa>Chat WhatsApp</a>
+    <div class="menu-foot">
+      <button class="menu-theme" type="button" data-theme-toggle data-to-dark="Mode gelap" data-to-light="Mode terang">
+        <span class="ic-moon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span>
+        <span class="ic-sun" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+        <span data-theme-label>Mode gelap</span>
+      </button>
+      <a href="privacy.html">Privasi</a>
+    </div>
+  </div>
+</header>
 
-  <main id="main">
-    <section class="section-light legal">
-      <div class="container">
-        <p class="kicker">Legal</p>
-        <h1>Kebijakan Privasi</h1>
-        <p class="legal-updated">Terakhir diperbarui: 8 September 2026</p>
-
+<main id="main">
+  <div class="doc-hero">
+    <div class="wrap">
+      <p class="eyebrow">Legal</p>
+      <h1 class="hx">Kebijakan Privasi</h1>
+      <p class="doc-meta">Terakhir diperbarui: 9 Desember 2026</p>
+    </div>
+  </div>
+  <div class="doc">
+    <div class="wrap">
+      <div class="doc-body">
         <h2>1. Informasi yang Kami Kumpulkan</h2>
-        <p>Falcon Studio (“kami”) mengumpulkan informasi yang Anda berikan secara sukarela saat menghubungi kami melalui email, WhatsApp, atau formulir konsultasi — seperti nama, alamat email, nomor telepon, dan detail proyek. Situs profil kami tidak menggunakan pelacak pihak ketiga dan tidak mengumpulkan data secara otomatis di luar log server standar (alamat IP, jenis peramban, waktu akses).</p>
+        <p>Falcon Studio (&ldquo;kami&rdquo;) mengumpulkan informasi yang Anda berikan secara sukarela saat menghubungi kami melalui email, WhatsApp, atau formulir konsultasi — seperti nama, alamat email, nomor telepon, dan detail proyek. Situs profil kami tidak menggunakan pelacak pihak ketiga dan tidak mengumpulkan data secara otomatis di luar log server standar (alamat IP, jenis peramban, waktu akses).</p>
 
         <h2>2. Penggunaan Informasi</h2>
-        <p>Informasi Anda digunakan semata-mata untuk: (a) menanggapi pertanyaan dan konsultasi, (b) melaksanakan perjanjian proyek, (c) memenuhi kewajiban hukum dan perpajakan, serta (d) meningkatkan kualitas layanan kami. Kami tidak menjual, menyewakan, atau membagikan data pribadi Anda kepada pihak ketiga untuk tujuan pemasaran.</p>
+        <p>Informasi Anda digunakan semata-mata untuk:</p>
+        <ul>
+          <li>menanggapi pertanyaan dan konsultasi,</li>
+          <li>melaksanakan perjanjian proyek,</li>
+          <li>memenuhi kewajiban hukum dan perpajakan, serta</li>
+          <li>meningkatkan kualitas layanan kami.</li>
+        </ul>
+        <p>Kami tidak menjual, menyewakan, atau membagikan data pribadi Anda kepada pihak ketiga untuk tujuan pemasaran.</p>
 
         <h2>3. Penyimpanan &amp; Keamanan Data</h2>
-        <p>Kami menyimpan data proyek dan komunikasi selama yang diperlukan untuk tujuan di atas (umumnya maksimal 5 tahun sejak proyek selesai), kemudian menghapus atau menganonymiskannya. Data disimpan dengan kontrol akses terbatas dan enkripsi saat transit (HTTPS).</p>
+        <p>Kami menyimpan data proyek dan komunikasi selama yang diperlukan untuk tujuan di atas (umumnya maksimal 5 tahun sejak proyek selesai), kemudian menghapus atau menganonimkannya. Data disimpan dengan kontrol akses terbatas dan enkripsi saat transit (HTTPS).</p>
 
         <h2>4. Hak Anda</h2>
         <p>Sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi, Anda berhak mengakses, memperbaiki, meminta penghapusan, dan menarik persetujuan atas data pribadi Anda. Ajukan permintaan melalui <a href="mailto:halo@falconstudio.id">halo@falconstudio.id</a> — kami menanggapi dalam 14 hari kerja.</p>
 
-        <h2>5. Cookie</h2>
-        <p>Situs ini tidak memasang cookie penelusuran/pengiklanan. Font dimuat dari Google Fonts, yang dapat mencatat alamat IP pengunjung sesuai kebijakan Google.</p>
+        <h2>5. Cookie &amp; Penyimpanan Lokal</h2>
+        <p>Situs ini tidak memasang cookie penelusuran atau pengiklanan. Satu entri <em>localStorage</em> (<code>falcon-theme</code>) dipakai untuk mengingat pilihan mode terang/gelap Anda. Entri ini tidak dikirim ke server mana pun dan bisa Anda hapus kapan saja lewat pengaturan peramban. Font dimuat dari Google Fonts, yang dapat mencatat alamat IP pengunjung sesuai kebijakan Google.</p>
 
         <h2>6. Perubahan Kebijakan</h2>
         <p>Kami dapat memperbarui kebijakan ini dari waktu ke waktu. Versi terbaru selalu tersedia di halaman ini dengan tanggal revisi di atas.</p>
 
         <h2>7. Kontak</h2>
-        <p>Pertanyaan tentang privasi: <a href="mailto:halo@falconstudio.id">halo@falconstudio.id</a> · Falcon Studio, Jl. Dr. Ratulangi No. 45, Kendari, Sulawesi Tenggara 93124.</p>
+        <p>Pertanyaan tentang privasi: <a href="mailto:halo@falconstudio.id">halo@falconstudio.id</a> · Falcon Studio, Kendari, Sulawesi Tenggara.</p>
 
-        <p class="legal-back"><a class="btn btn-ghost" href="index.html">← Kembali ke Beranda</a></p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom footer-bottom--single">
-        <p>© <span id="year">2026</span> Falcon Studio. Semua hak dilindungi.</p>
-        <p><a href="privacy.html">Kebijakan Privasi</a> · <a href="terms.html">Syarat &amp; Ketentuan</a></p>
+        <p style="margin-top:40px"><a class="btn btn-ghost" href="index.html">&larr; Kembali ke Beranda</a></p>
       </div>
     </div>
-  </footer>
-  <script src="js/main.js"></script>
+  </div>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-bar">
+      <span>&copy; <span data-year>2026</span> Falcon Studio. Dibangun di Kendari.</span>
+      <div class="ft-bar-links">
+        <a href="privacy.html">Kebijakan Privasi</a>
+        <a href="terms.html">Ketentuan Layanan</a>
+        <a href="index.html">Beranda</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js" defer></script>
 </body>
 </html>

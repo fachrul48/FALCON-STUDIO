@@ -1,78 +1,110 @@
-"""Generate og-image.png (1200x630) for Falcon Studio — black/white premium theme.
-Logo geometry mirrors the inline favicon SVG in index.html (viewBox 0 0 32 32)."""
+"""Generate og-image.png (1200x630) untuk Falcon Studio.
+
+Tema: ink #0d0d0d + aksen lime #bff549, tipografi Montserrat/JetBrains Mono.
+Jalankan: py tools/make_og_image.py   (dari root proyek)
+"""
 from PIL import Image, ImageDraw, ImageFont
 import os
+import math
 
 W, H = 1200, 630
-BG = (10, 10, 10)      # #0a0a0a
-FG = (250, 250, 250)   # #fafafa
-GR = (90, 90, 90)
+INK = (13, 13, 13)
+PAPER = (242, 244, 240)
+LIME = (191, 245, 73)
+GREY = (142, 146, 150)
+SOFT = (180, 184, 188)
+LINE = (255, 255, 255, 30)
 
-img = Image.new("RGB", (W, H), BG)
-d = ImageDraw.Draw(img)
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONTS = os.path.join(HERE, "fonts")          # Montserrat/JetBrains dari fontsource
+SYS = r"C:\Windows\Fonts"
 
-FONTS = r"C:\Windows\Fonts"
 
-def font(names, size):
-    for n in names:
-        for ext in (".ttf", ".TTF"):
-            p = os.path.join(FONTS, n + ext)
-            if os.path.exists(p):
-                try:
-                    return ImageFont.truetype(p, size)
-                except Exception:
-                    pass
+def font(files, size, sys_fallback=("arialbd", "arial")):
+    for n in files:
+        for base in (FONTS, SYS):
+            for ext in (".ttf", ".TTF", ".otf"):
+                p = os.path.join(base, n + ext)
+                if os.path.exists(p):
+                    try:
+                        return ImageFont.truetype(p, size)
+                    except Exception:
+                        pass
+    for n in sys_fallback:
+        p = os.path.join(SYS, n + ".ttf")
+        if os.path.exists(p):
+            return ImageFont.truetype(p, size)
     return ImageFont.load_default(size)
 
-f_title = font(["ariblk", "arialbd", "arial"], 66)
-f_tag   = font(["arial", "calibri"], 30)
-f_dom   = font(["arial", "calibri"], 22)
 
-def spaced(text):
-    return " ".join(text)
+f_h1 = font(["Montserrat-800", "Montserrat-700"], 68)
+f_sub = font(["Montserrat-500", "Montserrat-700"], 28)
+f_mono = font(["JetBrainsMono-700"], 20, ("consolab", "consola"))
+f_brand = font(["Montserrat-700"], 28)
 
-def draw_centered(text, fnt, y, tracking=0):
-    if tracking == 0:
-        w = d.textlength(text, font=fnt)
-        d.text(((W - w) / 2, y), text, font=fnt, fill=FG)
-        return
-    widths = [d.textlength(ch, font=fnt) + tracking for ch in text]
-    total = sum(widths) - tracking
-    x = (W - total) / 2
-    for ch, wd in zip(text, widths):
-        d.text((x, y), ch, font=fnt, fill=FG)
-        x += wd
+img = Image.new("RGB", (W, H), INK)
+d = ImageDraw.Draw(img, "RGBA")
 
-# ── Logo (falcon triangle, same paths as favicon) ─────────────────────────
-# favicon: rect 32x32 rx7 bg #0a0a0a (skip, bg already), outer stroke triangle
-# M16 5 L26 26 H5 Z (stroke #fafafa w=2), inner fill M16 14 L21 24 H12 Z
-S = 7.2          # scale
-LY = 132         # logo center-ish anchor (matches pt() offset y-15.5)
-def pt(x, y):
-    return (W / 2 + (x - 16) * S, LY + (y - 15.5) * S)
+# ── glow radial lime di kanan atas (approximasi dengan lingkaran berlapis)
+cx, cy = 1010, 90
+for r in range(560, 0, -10):
+    a = int(46 * (1 - r / 560) ** 2)
+    if a <= 0:
+        continue
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=LIME + (a,))
 
-outer = [pt(16, 5), pt(26, 26), pt(5, 26)]
-d.line(outer + [outer[0]], fill=FG, width=max(2, int(2 * S)))
-# round-ish joints: draw small circles at vertices
-for (x, y) in outer:
-    r = int(1 * S)
-    d.ellipse([x - r, y - r, x + r, y + r], fill=FG)
-inner = [pt(16, 14), pt(21, 24), pt(12, 24)]
-d.polygon(inner, fill=FG)
+# ── grid halus
+for x in range(0, W, 60):
+    d.line([(x, 0), (x, H)], fill=(255, 255, 255, 8))
+for y in range(0, H, 60):
+    d.line([(0, y), (W, y)], fill=(255, 255, 255, 8))
 
-# ── Title ──────────────────────────────────────────────────────────────────
-TY = 292
-draw_centered(spaced("FALCON STUDIO"), f_title, TY, tracking=4)
+M = 76  # margin
 
-# ── Separator ─────────────────────────────────────────────────────────────
-SY = 412
-d.line([(W / 2 - 90, SY), (W / 2 + 90, SY)], fill=GR, width=2)
+# ── logo mark (segitiga/falcon) + wordmark
+mx, my, ms = M, 62, 46
+d.rounded_rectangle([mx, my, mx + ms, my + ms], radius=13, fill=LIME)
+# bentuk falcon: segitiga dengan takik
+d.polygon([(mx + ms / 2, my + 11), (mx + ms - 11, my + ms - 10), (mx + ms / 2 + 5, my + ms - 19),
+           (mx + ms / 2, my + ms - 10), (mx + ms / 2 - 5, my + ms - 19), (mx + 11, my + ms - 10)],
+          fill=INK)
+d.text((mx + ms + 16, my + 4), "Falcon Studio", font=f_brand, fill=PAPER)
 
-# ── Tagline ───────────────────────────────────────────────────────────────
-draw_centered("Web  ·  Sistem  ·  Arsitektur  ·  Server", f_tag, SY + 26, tracking=1)
+# ── eyebrow
+ey = 196
+d.line([(M, ey + 9), (M + 26, ey + 9)], fill=LIME, width=3)
+d.text((M + 40, ey - 4), "WEB  ·  SISTEM  ·  INFRASTRUKTUR", font=f_mono, fill=SOFT)
 
-# ── Domain footer ─────────────────────────────────────────────────────────
-draw_centered(spaced("falconstudio.id"), f_dom, 546, tracking=2)
+# ── headline (2 baris)
+h1_y = 246
+d.text((M, h1_y), "Digital assets yang", font=f_h1, fill=PAPER)
+d.text((M, h1_y + 88), "bekerja.", font=f_h1, fill=GREY)
+# blok lime penanda setelah kata terakhir
+bw = d.textlength("bekerja.", font=f_h1)
+d.rectangle([M + bw + 14, h1_y + 96, M + bw + 14 + 30, h1_y + 152], fill=LIME)
 
-img.save("og-image.png", optimize=True)
-print("saved og-image.png", img.size)
+# ── subline
+d.text((M, 470), "Website, sistem, arsitektur & infrastruktur — dibangun presisi.", font=f_sub, fill=SOFT)
+
+# ── footer bar
+d.line([(M, 540), (W - M, 540)], fill=(255, 255, 255, 34), width=1)
+d.text((M, 562), "falconstudio.id", font=f_mono, fill=LIME)
+d.text((W - M - d.textlength("Kendari, Sulawesi Tenggara", font=f_mono), 562),
+       "Kendari, Sulawesi Tenggara", font=f_mono, fill=GREY)
+
+# ── self-check: pastikan tidak ada teks yang melampaui margin kanan
+def check(text, fnt, x, limit=W - 60):
+    w = d.textlength(text, font=fnt)
+    assert x + w <= limit, f"OVERFLOW {text!r}: {x + w:.0f} > {limit}"
+    return w
+
+
+check("Falcon Studio", f_brand, mx + ms + 16)
+check("WEB  ·  SISTEM  ·  INFRASTRUKTUR", f_mono, M + 40, W - M)
+check("Digital assets yang", f_h1, M, W - M)
+check("bekerja.", f_h1, M, W - M - 60)
+check("Website, sistem, arsitektur & infrastruktur — dibangun presisi.", f_sub, M, W - M)
+
+out = os.path.join(os.path.dirname(HERE), "og-image.png")
+img.save(out, "PNG", optimize=True)
+print("wrote", out, os.path.getsize(out), "bytes")

@@ -1,3 +1,11 @@
 node_modules/
 *.log
 .DS_Store
+
+# Folder kerja lokal (referensi & screenshot QA) — tidak ikut deploy
+.nephis-ref/
+.shots/
+nephis.html
+package-lock.json
+package.json
+preview-*.jpg

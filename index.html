@@ -1,617 +1,1068 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="no-js" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Falcon Studio — Digital Assets yang Bekerja untuk Bisnis Anda</title>
-  <meta name="description" content="Falcon Studio adalah agensi pembuatan website, pengembangan sistem, arsitektur software, dan server/infrastruktur. Berkantor di Kendari, melayani seluruh Indonesia.">
-  <meta property="og:title" content="Falcon Studio — Web · Sistem · Arsitektur · Infrastruktur">
-  <meta property="og:description" content="Kami bangun digital assets yang bekerja untuk bisnis Anda. Rilis tepat waktu, kode bersih, infrastruktur andal.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://falconstudio.id/">
-  <meta property="og:site_name" content="Falcon Studio">
-  <meta property="og:image" content="https://falconstudio.id/og-image.png">
-  <meta property="og:image:alt" content="Falcon Studio — logo di atas latar hitam">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0a'/%3E%3Cpath d='M16 5 26 26H5L16 5Z' fill='none' stroke='%23fafafa' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 14 21 24h-9l4-10Z' fill='%23fafafa'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script>document.documentElement.classList.add('js');</script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Falcon Studio",
-    "url": "https://falconstudio.id/",
-    "logo": "https://falconstudio.id/og-image.png",
-    "image": "https://falconstudio.id/og-image.png",
-    "description": "Agensi pembuatan website, pengembangan sistem, arsitektur software, dan server/infrastruktur. Berkantor di Kendari, melayani seluruh Indonesia.",
-    "sameAs": [
-      "https://instagram.com",
-      "https://linkedin.com",
-      "https://github.com"
-    ],
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Kendari",
-      "addressRegion": "Sulawesi Tenggara",
-      "addressCountry": "ID"
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jasa Pembuatan Website, Sistem & Infrastruktur | Falcon Studio</title>
+<meta name="description" content="Falcon Studio membangun website, sistem internal, arsitektur software, dan infrastruktur server untuk bisnis Anda. Mulai Rp 1,5 juta sekali bayar, hosting tahun pertama termasuk. Berkantor di Kendari.">
+<link rel="canonical" href="https://falconstudio.id/">
+<meta name="theme-color" content="#F5F5F7">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('falcon-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    /* .no-js dibuang hanya jika JS aktif — CSS fallback bisa mengandalkannya */
+    document.documentElement.classList.remove('no-js');
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'dark' ? '#0D0D0D' : '#F5F5F7');
+  })();
+</script>
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Falcon Studio">
+<meta property="og:title" content="Jasa Pembuatan Website, Sistem & Infrastruktur | Falcon Studio">
+<meta property="og:description" content="Website, sistem internal, arsitektur software, dan infrastruktur server — dibangun presisi, siap tumbuh. Mulai Rp 1,5 juta sekali bayar.">
+<meta property="og:url" content="https://falconstudio.id/">
+<meta property="og:image" content="https://falconstudio.id/og-image.png">
+<meta property="og:image:alt" content="Falcon Studio — digital assets yang bekerja untuk bisnis Anda">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jasa Pembuatan Website, Sistem & Infrastruktur | Falcon Studio">
+<meta name="twitter:description" content="Website, sistem internal, arsitektur software, dan infrastruktur server — dibangun presisi, siap tumbuh.">
+<meta name="twitter:image" content="https://falconstudio.id/og-image.png">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://falconstudio.id/#org",
+      "name": "Falcon Studio",
+      "url": "https://falconstudio.id/",
+      "logo": "https://falconstudio.id/og-image.png",
+      "image": "https://falconstudio.id/og-image.png",
+      "description": "Agensi pembuatan website, pengembangan sistem, arsitektur software, dan infrastruktur server. Berkantor di Kendari, melayani seluruh Indonesia.",
+      "priceRange": "Rp 1.500.000 - Rp 32.000.000",
+      "telephone": "+62-851-0000-1044",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Kendari",
+        "addressRegion": "Sulawesi Tenggara",
+        "addressCountry": "ID"
+      },
+      "areaServed": { "@type": "Country", "name": "Indonesia" },
+      "sameAs": ["https://instagram.com/falconstudio", "https://linkedin.com/company/falconstudio", "https://github.com/falconstudio"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Layanan Falcon Studio",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Landing Page" }, "price": "1500000", "priceCurrency": "IDR" },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Company Profile" }, "price": "2500000", "priceCurrency": "IDR" },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website Katalog Produk" }, "price": "3500000", "priceCurrency": "IDR" },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Toko Online" }, "price": "6000000", "priceCurrency": "IDR" },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sistem Internal" }, "price": "12000000", "priceCurrency": "IDR" }
+        ]
+      }
     },
-    "areaServed": {
-      "@type": "Country",
-      "name": "Indonesia"
+    {
+      "@type": "WebSite",
+      "@id": "https://falconstudio.id/#website",
+      "url": "https://falconstudio.id/",
+      "name": "Falcon Studio",
+      "inLanguage": "id-ID",
+      "publisher": { "@id": "https://falconstudio.id/#org" }
     },
-    "telephone": "+6289514141044"
-  }
-  </script>
+    {
+      "@type": "FAQPage",
+      "@id": "https://falconstudio.id/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "Berapa lama proses pembuatan website?", "acceptedAnswer": { "@type": "Answer", "text": "Landing page 7-10 hari kerja, company profile 2-3 minggu, katalog produk 3-4 minggu, toko online 4-6 minggu, dan sistem internal 6-12 minggu. Timeline final ditulis di proposal sebelum proyek dimulai." } },
+        { "@type": "Question", "name": "Apakah harga sudah termasuk domain dan hosting?", "acceptedAnswer": { "@type": "Answer", "text": "Ya. Domain .com atau .id dan hosting tahun pertama sudah termasuk di semua paket website. Tahun berikutnya perpanjangan mulai Rp 1 juta per tahun." } },
+        { "@type": "Question", "name": "Bagaimana sistem pembayarannya?", "acceptedAnswer": { "@type": "Answer", "text": "Tiga tahap: 40% saat proyek disepakati, 40% saat desain disetujui, dan 20% saat website tayang. Untuk sistem internal, tab-nya menyesuaikan milestone." } },
+        { "@type": "Question", "name": "Berapa kali revisi yang saya dapat?", "acceptedAnswer": { "@type": "Answer", "text": "Dua putaran revisi di tahap desain dan dua putaran di tahap pengembangan, cukup untuk sebagian besar proyek. Jumlah revisi tertulis di setiap paket dan di proposal." } },
+        { "@type": "Question", "name": "Apa bedanya paket Basic dan Premium?", "acceptedAnswer": { "@type": "Answer", "text": "Basic memakai kerangka desain siap pakai Falcon yang warnanya disesuaikan dengan brand Anda. Premium dirancang khusus dari nol untuk brand Anda, dengan halaman dan fitur yang lebih lengkap." } },
+        { "@type": "Question", "name": "Apakah saya bisa mengubah isi website sendiri?", "acceptedAnswer": { "@type": "Answer", "text": "Bisa. Semua paket Premium dan toko online sudah memakai CMS yang mudah dipakai tanpa pengetahuan teknis. Kami juga menyertakan sesi pelatihan singkat dan video panduan." } },
+        { "@type": "Question", "name": "Bagaimana dengan SEO dan Google?", "acceptedAnswer": { "@type": "Answer", "text": "Setiap website sudah SEO-ready: struktur heading rapi, meta tag, sitemap, kecepatan muat, dan mobile friendly. Paket Premium termasuk pendaftaran Google Search Console, Analytics, dan Google Business Profile." } },
+        { "@type": "Question", "name": "Website-nya milik siapa?", "acceptedAnswer": { "@type": "Answer", "text": "Semua file, akses hosting, domain, dan repository menjadi milik Anda setelah pelunasan. Hak cipta atas kode yang kami tulis dialihkan ke Anda; kami hanya meminta izin menampilkannya di portofolio." } },
+        { "@type": "Question", "name": "Bisa lanjut maintenance setelah website tayang?", "acceptedAnswer": { "@type": "Answer", "text": "Bisa. Paket WebCare mulai Rp 350 ribu per bulan untuk update konten, backup, monitoring, dan perbaikan kecil. WebCare+ menambahkan pengerjaan fitur baru tiap bulan." } },
+        { "@type": "Question", "name": "Melayani klien di luar Kendari?", "acceptedAnswer": { "@type": "Answer", "text": "Ya, seluruh proses bisa berjalan online. Kami sudah mengerjakan proyek untuk klien di Jakarta, Makassar, Surabaya, dan Balikpapan. Rapat dilakukan lewat Google Meet atau Zoom." } }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
-  <a class="skip-link" href="#hero">Lewati ke konten</a>
 
-  <!-- ══════════════ NAVBAR ══════════════ -->
-  <header class="site-header" id="top">
-    <div class="container nav-wrap">
-      <a class="brand" href="#hero" aria-label="Falcon Studio — beranda">
-        <svg class="brand-mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-          <path d="M16 3 29 29H3L16 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M16 13 22.5 25h-13L16 13Z" fill="currentColor"/>
+<a class="skip-link" href="#main">Lewati ke konten</a>
+
+<!-- ═══════════ SCROLL PROGRESS ═══════════ -->
+<div class="progress" aria-hidden="true">
+  <div class="progress-bar" data-progress></div>
+  <div class="progress-head" data-progress-head></div>
+</div>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header class="hd" data-hd>
+  <div class="hd-in">
+    <a href="/" class="logo" aria-label="Falcon Studio — beranda">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" focusable="false">
+          <path d="M12 2.5 21.5 21h-6.4L12 14.6 8.9 21H2.5L12 2.5Z" fill="currentColor"/>
         </svg>
-        <span class="brand-name">Falcon<span class="brand-thin">Studio</span></span>
-      </a>
+      </span>
+      <span class="logo-text">Falcon Studio<small>Web · Sistem · Infra</small></span>
+    </a>
 
-      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
-        <a href="#layanan">Layanan</a>
-        <a href="#portofolio">Portofolio</a>
-        <a href="#proses">Proses</a>
-        <a href="#kenapa">Kenapa Kami</a>
-        <a href="#tim">Tim</a>
-        <a href="#faq">FAQ</a>
-        <a href="#kontak">Kontak</a>
-      </nav>
+    <nav class="links" aria-label="Navigasi utama">
+      <a href="#layanan">Layanan</a>
+      <a href="#portofolio">Portofolio</a>
+      <a href="#harga">Harga</a>
+      <a href="#proses">Cara Kerja</a>
+      <a href="#faq">FAQ</a>
+    </nav>
 
-      <div class="nav-actions">
-        <a class="btn btn-primary btn-sm" href="#kontak">Konsultasi Gratis</a>
-        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu">
-          <span></span><span></span>
-        </button>
+    <div class="hd-right">
+      <button class="round" type="button" data-theme-toggle
+              data-to-dark="Ganti ke mode gelap" data-to-light="Ganti ke mode terang"
+              aria-label="Ganti ke mode gelap">
+        <span class="ic-moon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+        </span>
+        <span class="ic-sun" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </span>
+      </button>
+      <a class="btn btn-green hd-cta" href="#kontak">Konsultasi Gratis</a>
+      <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Buka menu">
+        <span class="mb-open" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </span>
+        <span class="mb-close" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div class="menu" id="menu" data-menu hidden>
+    <div class="menu-links">
+      <a href="#layanan">Layanan</a>
+      <a href="#portofolio">Portofolio</a>
+      <a href="#harga">Harga</a>
+      <a href="#proses">Cara Kerja</a>
+      <a href="#kenapa">Kenapa Kami</a>
+      <a href="#tim">Tim</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn btn-green" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20ingin%20bahas%20website%20untuk%20bisnis%20saya." data-wa>Chat WhatsApp</a>
+    <div class="menu-foot">
+      <button class="menu-theme" type="button" data-theme-toggle data-to-dark="Mode gelap" data-to-light="Mode terang">
+        <span class="ic-moon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span>
+        <span class="ic-sun" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>
+        <span data-theme-label>Mode gelap</span>
+      </button>
+      <a href="/privacy.html">Privasi</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="pill hl"><i></i> Agensi Digital · Kendari, Sulawesi Tenggara</p>
+      <h1 class="hl">Bisnis Anda punya arah.<br><em>Bangun</em> fondasi digitalnya.<b></b></h1>
+      <p class="hero-sub hl">Website, sistem internal, arsitektur software, dan infrastruktur server — dirancang dengan presisi, dibangun agar tetap jalan bertahun-tahun. Bukan sekadar online, tapi siap tumbuh.</p>
+      <div class="hero-ctas hl">
+        <a class="btn btn-green" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20ingin%20bahas%20website%20untuk%20bisnis%20saya." data-wa>
+          Chat lewat WhatsApp
+          <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#portofolio">Lihat portofolio</a>
+      </div>
+      <div class="hero-meta hl">
+        <span>Mulai Rp 1,5 juta sekali bayar</span>
+        <span>Hosting tahun pertama termasuk</span>
+        <span>Balas di hari kerja yang sama</span>
+      </div>
+
+      <div class="stats hl" role="list" aria-label="Angka Falcon Studio">
+        <div class="stat" role="listitem"><b data-count="64" data-suffix="+">64+</b><span>Proyek dirilis sejak 2019</span></div>
+        <div class="stat" role="listitem"><b data-count="38" data-suffix="+">38+</b><span>Klien di 9 kota Indonesia</span></div>
+        <div class="stat" role="listitem"><b data-count="99.9" data-decimals="1" data-suffix="%">99,9%</b><span>Uptime infrastruktur yang kami kelola</span></div>
+        <div class="stat" role="listitem"><b data-count="24" data-suffix="/7">24/7</b><span>Dukungan teknis untuk klien WebCare</span></div>
       </div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <main>
-    <!-- ══════════════ HERO ══════════════ -->
-    <section class="hero section-dark" id="hero">
-      <div class="container">
-        <p class="eyebrow reveal">Falcon Studio — Agensi Digital · Kendari</p>
-        <h1 class="hero-title reveal" style="--d:80ms">Kami bangun digital assets<br class="br-desktop"> yang <em>bekerja</em> untuk bisnis Anda.</h1>
-        <p class="hero-sub reveal" style="--d:160ms">Website, sistem, arsitektur software, dan infrastruktur server — dirancang dengan presisi, dibangun untuk bertahan bertahun-tahun. Bukan sekadar online, tapi siap tumbuh.</p>
-        <div class="hero-cta reveal" style="--d:240ms">
-          <a class="btn btn-primary" href="#kontak">Konsultasi Gratis</a>
-          <a class="btn btn-ghost" href="#portofolio">Lihat Portofolio →</a>
-        </div>
+<!-- ═══════════ MARQUEE KLIEN ═══════════ -->
+<div class="marquee" aria-label="Klien dan institusi yang mempercayai Falcon Studio">
+  <div class="wrap marquee-label" style="padding-bottom:12px">Dipercaya oleh institusi dan bisnis</div>
+  <div class="marquee-track" aria-hidden="false">
+    <span>Nusantara Logistics</span>
+    <span>Dompet Kita</span>
+    <span>Universitas Nusantara</span>
+    <span>Klinik Sehat Mandiri</span>
+    <span>Ritel ID</span>
+    <span>Bank Pesisir</span>
+    <span>Sultra Agro</span>
+    <!-- duplikat untuk loop mulus -->
+    <span>Nusantara Logistics</span>
+    <span>Dompet Kita</span>
+    <span>Universitas Nusantara</span>
+    <span>Klinik Sehat Mandiri</span>
+    <span>Ritel ID</span>
+    <span>Bank Pesisir</span>
+    <span>Sultra Agro</span>
+  </div>
+</div>
 
-        <dl class="hero-stats reveal" style="--d:320ms">
-          <div class="stat">
-            <dt class="stat-value"><span data-count="50">0</span>+</dt>
-            <dd class="stat-label">Proyek dirilis</dd>
-          </div>
-          <div class="stat">
-            <dt class="stat-value"><span data-count="30">0</span>+</dt>
-            <dd class="stat-label">Klien di Indonesia</dd>
-          </div>
-          <div class="stat">
-            <dt class="stat-value"><span data-count="99.9" data-decimals="1">0</span>%</dt>
-            <dd class="stat-label">Uptime infrastruktur</dd>
-          </div>
-          <div class="stat">
-            <dt class="stat-value">24/7</dt>
-            <dd class="stat-label">Dukungan teknis</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
+<!-- ═══════════ LAYANAN ═══════════ -->
+<section class="sec" id="layanan">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">01 — Layanan</p>
+      <h2 class="hx">Satu tim untuk seluruh kebutuhan digital Anda.</h2>
+      <p class="sx">Dari halaman pertama sampai server yang menopangnya — semuanya dikerjakan tim yang sama, dengan standar yang sama: presisi. Tidak perlu koordinasi lintas vendor.</p>
+    </div>
 
-    <!-- ══════════════ STRIP LOGO KLIEN ══════════════
-         TODO: ganti dengan logo klien asli (SVG monokrom) — saat ini masih placeholder teks fiktif. -->
-    <section class="client-strip section-dark" aria-label="Klien dan institusi yang mempercayai kami">
-      <div class="container">
-        <p class="client-strip-label reveal">Dipercaya oleh institusi dan bisnis</p>
-        <ul class="client-logos reveal" style="--d:80ms">
-          <li>NUSANTARA LOGISTICS</li>
-          <li>DOMPET KITA</li>
-          <li>TOKO RITEL ID</li>
-          <li>KLINIK SEHAT MANDIRI</li>
-          <li>UNIVERSITAS NUSANTARA</li>
+    <ul class="why-grid">
+      <li><article class="c2 why rv hov" style="--i:0">
+        <span class="tile" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="14" rx="2.5"/><path d="M2.5 9h19M6.5 6.6h.01M9.3 6.6h.01M12.1 6.6h.01"/></svg></span>
+        <h3>Pembuatan Website</h3>
+        <p>Company profile, landing page, katalog, sampai toko online — dengan performa dan SEO sebagai prioritas, bukan tambahan.</p>
+        <ul class="plan-feat" style="margin-top:16px">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Desain kustom, mobile-first</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Skor Lighthouse di atas 90</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>CMS agar konten bisa diubah sendiri</span></li>
         </ul>
-      </div>
-    </section>
+      </article></li>
 
-    <!-- ══════════════ LAYANAN ══════════════ -->
-    <section class="section-light" id="layanan">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">01 — Layanan</p>
-          <h2>Satu tim untuk seluruh kebutuhan digital Anda.</h2>
-          <p class="section-desc">Dari halaman pertama hingga server yang menopangnya — semua kami kerjakan dengan standar yang sama: presisi.</p>
-        </div>
+      <li><article class="c2 why rv hov" style="--i:1">
+        <span class="tile" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span>
+        <h3>Pengembangan Sistem</h3>
+        <p>Aplikasi web internal yang merapikan alur kerja: operasional, keuangan, inventori, hingga layanan publik.</p>
+        <ul class="plan-feat" style="margin-top:16px">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Dashboard &amp; back-office sesuai proses bisnis</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Manajemen peran &amp; hak akses</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Integrasi WhatsApp, payment gateway, API</span></li>
+        </ul>
+      </article></li>
 
-        <div class="grid-2 services-grid">
-          <article class="service-card reveal">
-            <p class="card-no">01</p>
-            <h3>Pembuatan Website</h3>
-            <p>Company profile, landing page, hingga e-commerce dengan performa dan SEO sebagai prioritas utama.</p>
-            <ul>
-              <li>Desain kustom, responsif penuh, mobile-first</li>
-              <li>Kecepatan muat di bawah 2 detik</li>
-              <li>SEO-ready &amp; terintegrasi analytics</li>
-              <li>CMS agar konten mudah dikelola sendiri</li>
-            </ul>
-          </article>
+      <li><article class="c2 why rv hov" style="--i:2">
+        <span class="tile" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3Z"/><path d="M3 12.5 12 17l9-4.5M3 17 12 21.5l9-4.5"/></svg></span>
+        <h3>Arsitektur Software</h3>
+        <p>Fondasi teknis yang tepat di awal — agar produk Anda tidak melumpuhkan diri sendiri saat pengguna bertambah.</p>
+        <ul class="plan-feat" style="margin-top:16px">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Audit &amp; review codebase yang ada</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Desain modular monolith atau microservices</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Strategi database, caching &amp; roadmap scaling</span></li>
+        </ul>
+      </article></li>
 
-          <article class="service-card reveal" style="--d:80ms">
-            <p class="card-no">02</p>
-            <h3>Pengembangan Sistem</h3>
-            <p>Aplikasi web internal yang merapikan alur kerja: operasional, keuangan, hingga layanan publik.</p>
-            <ul>
-              <li>Dashboard &amp; back-office sesuai proses bisnis</li>
-              <li>Manajemen pengguna, peran, dan hak akses</li>
-              <li>Integrasi WhatsApp, payment gateway, dan API pihak ketiga</li>
-              <li>Reporting &amp; analitik data real-time</li>
-            </ul>
-          </article>
+      <li><article class="c2 why rv hov" style="--i:3">
+        <span class="tile" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="6" rx="2"/><rect x="3" y="14.5" width="18" height="6" rx="2"/><path d="M6.5 6.5h.01M6.5 17.5h.01"/></svg></span>
+        <h3>Server &amp; Infrastruktur</h3>
+        <p>Infrastruktur yang dipantau, di-backup, dan siap siaga — bukan disewa lalu dilupakan sampai suatu hari tumbang.</p>
+        <ul class="plan-feat" style="margin-top:16px">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Setup cloud &amp; VPS (AWS, GCP, DigitalOcean)</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>CI/CD dan deployment otomatis</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Monitoring, alerting, hardening &amp; backup</span></li>
+        </ul>
+      </article></li>
+    </ul>
+  </div>
+</section>
 
-          <article class="service-card reveal" style="--d:120ms">
-            <p class="card-no">03</p>
-            <h3>Arsitektur Software</h3>
-            <p>Fondasi teknis yang tepat di awal — agar produk Anda tidak melumpuhkan diri sendiri saat tumbuh.</p>
-            <ul>
-              <li>Audit &amp; review codebase yang ada</li>
-              <li>Desain sistem microservices atau modular monolith</li>
-              <li>Strategi database dan caching</li>
-              <li>Roadmap teknis untuk scaling</li>
-            </ul>
-          </article>
+<!-- ═══════════ PORTOFOLIO ═══════════ -->
+<section class="sec band" id="portofolio">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">02 — Portofolio</p>
+      <h2 class="hx">Lihat dulu hasilnya, baru bicara.</h2>
+      <p class="sx">Sebagian proyek pilihan dari klien logistik, fintech, ritel, pendidikan, kesehatan, dan instansi daerah. Klik untuk melihat detail pengerjaannya.</p>
+    </div>
 
-          <article class="service-card reveal" style="--d:160ms">
-            <p class="card-no">04</p>
-            <h3>Server &amp; Infrastruktur</h3>
-            <p>Infrastruktur yang dipantau, di-backup, dan siap siaga — bukan sekadar disewa lalu dilupakan.</p>
-            <ul>
-              <li>Setup cloud &amp; VPS (AWS, GCP, DigitalOcean)</li>
-              <li>CI/CD dan deployment otomatis</li>
-              <li>Monitoring, alerting, dan backup terjadwal</li>
-              <li>Hardening keamanan dan manajemen insiden</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════════ PORTOFOLIO ══════════════ -->
-    <section class="section-dark" id="portofolio">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">02 — Portofolio</p>
-          <h2>Karya yang kami bangun, dampak yang mereka rasakan.</h2>
-          <p class="section-desc">Sebagian proyek pilihan dari klien kampus, logistik, fintech, ritel, instansi, hingga kesehatan.</p>
-        </div>
-
-        <div class="portfolio-grid">
-          <a class="work-card reveal" href="#kontak" aria-label="Detail proyek SIAKAD Nusantara Kendari">
-            <div class="work-media"><span class="work-no">01</span></div>
-            <div class="work-meta">
-              <div>
-                <h3>SIAKAD Nusantara</h3>
-                <p class="work-client">Universitas Nusantara Kendari</p>
-              </div>
-              <span class="work-arrow" aria-hidden="true">↗</span>
-            </div>
-            <p class="work-desc">Sistem informasi akademik untuk 8.000+ mahasiswa — KRS, nilai, dan jadwal dalam satu portal.</p>
-          </a>
-
-          <a class="work-card reveal" style="--d:60ms" href="#kontak" aria-label="Detail proyek Command Center Nusantara Logistics">
-            <div class="work-media"><span class="work-no">02</span></div>
-            <div class="work-meta">
-              <div>
-                <h3>Command Center</h3>
-                <p class="work-client">PT Nusantara Logistics</p>
-              </div>
-              <span class="work-arrow" aria-hidden="true">↗</span>
-            </div>
-            <p class="work-desc">Dashboard logistik real-time: pelacakan armada, rute, hingga SLA pengiriman.</p>
-          </a>
-
-          <a class="work-card reveal" style="--d:120ms" href="#kontak" aria-label="Detail proyek Dompet Kita">
-            <div class="work-media"><span class="work-no">03</span></div>
-            <div class="work-meta">
-              <div>
-                <h3>Dompet Kita</h3>
-                <p class="work-client">Fintech — Jakarta</p>
-              </div>
-              <span class="work-arrow" aria-hidden="true">↗</span>
-            </div>
-            <p class="work-desc">Aplikasi keuangan UMKM dengan rekonsiliasi otomatis dan laporan kas harian.</p>
-          </a>
-
-          <article class="work-card reveal" style="--d:60ms">
-            <div class="work-media"><span class="work-no">04</span></div>
-            <div class="work-meta">
-              <div>
-                <h3>Layanan Satu Pintu</h3>
-                <p class="work-client">Dinas Kominfo Kota Kendari</p>
-              </div>
-              <span class="work-arrow" aria-hidden="true">↗</span>
-            </div>
-            <p class="work-desc">Portal perizinan publik dengan alur tracking berkas dan notifikasi pemohon.</p>
-          </article>
-
-          <article class="work-card reveal" style="--d:120ms">
-            <div class="work-media"><span class="work-no">05</span></div>
-            <div class="work-meta">
-              <div>
-                <h3>Toko Rempah</h3>
-                <p class="work-client">Ritel — Makassar</p>
-              </div>
-              <span class="work-arrow" aria-hidden="true">↗</span>
-            </div>
-            <p class="work-desc">E-commerce dengan integrasi kurir dan pembayaran, naik 3× lipat dalam 6 bulan.</p>
-          </article>
-
-          <a class="work-card reveal" style="--d:180ms" href="https://lapas-simpan-pas.web.app/" target="_blank" rel="noopener" aria-label="Kunjungi proyek SIMPAN-PAS di Lapas Kelas IIA Baubau">
-            <div class="work-media"><span class="work-no">06</span><img src="assets/work-simpan-pas.jpg" alt="Tampilan aplikasi SIMPAN-PAS — Sistem Manajemen Arsip Lapas Kelas IIA Baubau" loading="lazy"></div>
-            <div class="work-meta">
-              <div>
-                <h3>SIMPAN-PAS</h3>
-                <p class="work-client">Lapas Kelas IIA Baubau — Kemenkumham</p>
-              </div>
-              <span class="work-arrow" aria-hidden="true">↗</span>
-            </div>
-            <p class="work-desc">Sistem manajemen arsip lembaga pemasyarakatan — digitalisasi dokumen warga binaan, klik untuk lihat live.</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════════ PROSES ══════════════ -->
-    <section class="section-light" id="proses">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">03 — Cara Kerja</p>
-          <h2>Empat langkah, tanpa drama.</h2>
-          <p class="section-desc">Proses yang transparan dari hari pertama sampai setelah rilis. Anda selalu tahu posisi proyek Anda.</p>
-        </div>
-
-        <ol class="process-grid">
-          <li class="process-step reveal">
-            <span class="step-no">1</span>
-            <h3>Discovery</h3>
-            <p>Kami dengar tujuan bisnis Anda, petakan masalah, dan sepakati ruang lingkup serta timeline yang realistis.</p>
-          </li>
-          <li class="process-step reveal" style="--d:80ms">
-            <span class="step-no">2</span>
-            <h3>Desain</h3>
-            <p>Wireframe dan prototipe interaktif sebelum satu baris kode ditulis. Revisi sampai Anda yakin.</p>
-          </li>
-          <li class="process-step reveal" style="--d:160ms">
-            <span class="step-no">3</span>
-            <h3>Build</h3>
-            <p>Pengembangan dengan demo mingguan, code review ketat, dan pengujian otomatis di setiap commit.</p>
-          </li>
-          <li class="process-step reveal" style="--d:240ms">
-            <span class="step-no">4</span>
-            <h3>Launch &amp; Maintain</h3>
-            <p>Deployment ke produksi, monitoring 24/7, dan dukungan berkelanjutan agar sistem tetap sehat.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ══════════════ KENAPA FALCON ══════════════ -->
-    <section class="section-dark" id="kenapa">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">04 — Kenapa Falcon</p>
-          <h2>Alasan tim dan pemilik bisnis memilih kami.</h2>
-        </div>
-
-        <div class="grid-2 why-grid">
-          <div class="why-item reveal">
-            <span class="why-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            </span>
-            <div>
-              <h3>Deadline Tepat</h3>
-              <p>Timeline disepakati di awal, bukan dijanjikan di akhir. Demo mingguan memastikan tidak ada kejutan di minggu terakhir.</p>
-            </div>
-          </div>
-          <div class="why-item reveal" style="--d:80ms">
-            <span class="why-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13 6-2 12"/></svg>
-            </span>
-            <div>
-              <h3>Kode Bersih</h3>
-              <p>Codebase terdokumentasi, teruji, dan mudah dilanjutkan tim mana pun. Anda tidak pernah disandera vendor.</p>
-            </div>
-          </div>
-          <div class="why-item reveal" style="--d:120ms">
-            <span class="why-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.2 7.9 8 9 4.8-1.1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-            </span>
-            <div>
-              <h3>Server Andal</h3>
-              <p>Monitoring, backup harian, dan pemulihan cepat. Target uptime 99,9% — bukan slogan, tapi SLA.</p>
-            </div>
-          </div>
-          <div class="why-item reveal" style="--d:160ms">
-            <span class="why-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 0-8-8H8a5 5 0 0 0-5 5v3a8 8 0 0 0 8 8h1l5 4v-6.5A7.7 7.7 0 0 0 21 12Z"/></svg>
-            </span>
-            <div>
-              <h3>Support Berkelanjutan</h3>
-              <p>Hubungan kita tidak berakhir saat tombol rilis ditekan. Kami tetap ada saat Anda butuh.</p>
+    <ul class="pf-grid">
+      <li><a class="pf rv" href="#kontak" style="--i:0">
+        <div class="pf-media">
+          <div class="pf-mock" aria-hidden="true">
+            <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">nusantaralogistics.co.id</span></div>
+            <div class="mock-body">
+              <div class="ml hero-line"></div><div class="ml w55"></div>
+              <div class="ml btn-mini"></div>
+              <div class="mock-cols"><div></div><div></div><div></div></div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ══════════════ TIM ══════════════ -->
-    <!-- TODO: data tim masih DUMMY (nama fiktif) — ganti dengan anggota tim asli. -->
-    <section class="section-dark" id="tim">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">05 — Tim</p>
-          <h2>Orang-orang di balik karya.</h2>
-          <p class="section-desc">Tim kecil dengan standar besar. Setiap proyek ditangani langsung oleh orang yang membangunnya.</p>
+        <div class="pf-body">
+          <div>
+            <h3>Nusantara Logistics</h3>
+            <span class="pf-tag">Dashboard Operasional · Logistik</span>
+          </div>
+          <span class="pf-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
         </div>
+      </a></li>
 
-        <div class="team-grid">
-          <article class="team-card reveal">
-            <span class="team-avatar" aria-hidden="true">FA</span>
-            <h3>Fajar Ananda</h3>
-            <p class="team-role">Founder &amp; Creative Lead</p>
-            <p class="team-bio">Menjembatani tujuan bisnis dan keputusan desain — dari brief pertama sampai rilis.</p>
-          </article>
-
-          <article class="team-card reveal" style="--d:80ms">
-            <span class="team-avatar" aria-hidden="true">RP</span>
-            <h3>Rizky Pratama</h3>
-            <p class="team-role">Full-Stack Developer</p>
-            <p class="team-bio">Membangun sistem yang cepat, rapi, dan siap dirawat jangka panjang.</p>
-          </article>
-
-          <article class="team-card reveal" style="--d:160ms">
-            <span class="team-avatar" aria-hidden="true">SN</span>
-            <h3>Salsa Nabila</h3>
-            <p class="team-role">UI/UX Designer</p>
-            <p class="team-bio">Merancang antarmuka yang jelas, aksesibel, dan enak dipandang.</p>
-          </article>
-
-          <article class="team-card reveal" style="--d:240ms">
-            <span class="team-avatar" aria-hidden="true">BW</span>
-            <h3>Bayu Wicaksono</h3>
-            <p class="team-role">DevOps &amp; Infra</p>
-            <p class="team-bio">Menjaga server tetap hidup, backup jalan, dan insiden selesai sebelum Anda sadar.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════════ FAQ + MODEL ENGAGEMENT ══════════════ -->
-    <section class="section-dark" id="faq">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">06 — FAQ</p>
-          <h2>Paket kerja sama &amp; pertanyaan yang sering muncul.</h2>
-          <p class="section-desc">Pilih model yang paling pas, atau ceritakan kebutuhan Anda — kami bantu tentukan scope-nya lewat konsultasi awal.</p>
-        </div>
-
-        <!-- TODO: semua angka harga di bawah adalah CONTOH range umum agency kecil.
-             Sesuaikan dengan rate card resmi Falcon Studio sebelum launch. -->
-        <div class="grid-3 pkg-grid">
-          <article class="pkg-card reveal">
-            <h3>Landing Sprint</h3>
-            <p class="pkg-duration">1–2 minggu · mulai Rp1,5jt*</p>
-            <ul class="pkg-list">
-              <li>Satu halaman premium, siap konversi</li>
-              <li>Desain responsif hingga 375px</li>
-              <li>Formulir kontak + integrasi WhatsApp</li>
-              <li>Deploy + panduan perawatan dasar</li>
-            </ul>
-            <a class="pkg-cta" href="#kontak">Konsultasi dulu — gratis</a>
-          </article>
-
-          <article class="pkg-card pkg-featured reveal" style="--d:80ms">
-            <span class="pkg-badge">Populer</span>
-            <h3>Company Profile</h3>
-            <p class="pkg-duration">2–4 minggu · mulai Rp3jt*</p>
-            <ul class="pkg-list">
-              <li>Hingga 8 halaman terstruktur + CMS ringan</li>
-              <li>SEO teknis &amp; performa Core Web Vitals</li>
-              <li>Integrasi analytics + konsolidasi akun</li>
-              <li>Garansi bug 30 hari pasca-rilis</li>
-            </ul>
-            <a class="pkg-cta" href="#kontak">Konsultasi dulu — gratis</a>
-          </article>
-
-          <article class="pkg-card reveal" style="--d:120ms">
-            <h3>Sistem Kustom</h3>
-            <p class="pkg-duration">Timeline diskusi · mulai Rp8jt*</p>
-            <ul class="pkg-list">
-              <li>Web app / dashboard sesuai alur kerja Anda</li>
-              <li>Arsitektur, database, dan API dirancang ulang bila perlu</li>
-              <li>Hak akses, audit log, backup terjadwal</li>
-              <li>Handover dokumentasi + pendampingan tim</li>
-            </ul>
-            <a class="pkg-cta" href="#kontak">Konsultasi dulu — gratis</a>
-          </article>
-        </div>
-        <p class="pkg-note reveal">*Estimasi awal; harga final tergantung scope dan kompleksitas — dihitung transparan setelah sesi kebutuhan.</p>
-
-        <div class="faq-list">
-          <details class="faq-item reveal">
-            <summary>Berapa lama pengerjaan sebuah proyek?</summary>
-            <p>Landing page biasanya 1–2 minggu, company profile 2–4 minggu, dan sistem kustom 1–3 bulan tergantung kompleksitas. Timeline disepakati di awal lewat milestone, dan Anda dapat laporan progres tiap minggu.</p>
-          </details>
-
-          <details class="faq-item reveal" style="--d:60ms">
-            <summary>Biayanya mulai dari mana?</summary>
-            <p>Sebagai gambaran awal: landing page mulai Rp1,5jt, company profile mulai Rp3jt, sistem/aplikasi mulai Rp8jt.* Angka final ditentukan setelah sesi kebutuhan — kami kirim rincian scope dan harga secara transparan, tanpa biaya tersembunyi.</p>
-          </details>
-
-          <details class="faq-item reveal" style="--d:120ms">
-            <summary>Apakah ada garansi atau jatah revisi?</summary>
-            <p>Ya. Setiap paket mencakup 2–3 putaran revisi desain, plus garansi perbaikan bug 30 hari setelah rilis tanpa biaya. Revisi mayor di luar scope kami hitung terpisah dan disepakati dulu.</p>
-          </details>
-
-          <details class="faq-item reveal" style="--d:180ms">
-            <summary>Maintenance dan hosting siapa yang pegang?</summary>
-            <p>Akun hosting dan domain selalu atas nama Anda — kami hanya kelola dengan izin. Opsional, kami sediakan paket maintenance bulanan (update, backup, monitoring) kalau Anda ingin semuanya ditangani tim kami.</p>
-          </details>
-
-          <details class="faq-item reveal" style="--d:240ms">
-            <summary>Bisa revisi setelah website launch?</summary>
-            <p>Tentu. Kami serahkan akses penuh dan dokumentasi, jadi perubahan kecil bisa tim Anda lakukan sendiri. Untuk perubahan besar, cukup ajukan lewat WhatsApp — kami kirim estimasi waktu dan biayanya lebih dulu.</p>
-          </details>
-
-          <details class="faq-item reveal" style="--d:300ms">
-            <summary>Bagaimana alur komunikasi proyek?</summary>
-            <p>Satu grup WhatsApp khusus untuk percakapan harian, sesi video mingguan untuk review progres, dan semua keputusan penting didokumentasikan singkat di akhir sesi. Anda tidak perlu kejar-kejar developer — ada penanggung jawab tetap.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════════ TESTIMONI ══════════════ -->
-    <section class="section-light" id="testimoni">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">07 — Testimoni</p>
-          <h2>Apa kata mereka yang sudah bekerja dengan kami.</h2>
-        </div>
-
-        <div class="grid-3 testi-grid">
-          <figure class="testi-card reveal">
-            <span class="quote-mark" aria-hidden="true">“</span>
-            <blockquote>
-              <p>Migrasi sistem akademik kami berjalan tanpa satu hari pun downtime. Tim Falcon paham prioritas institusi pendidikan.</p>
-            </blockquote>
-            <figcaption>
-              <span class="avatar" aria-hidden="true">AH</span>
-              <span>
-                <strong>Andi Hakim</strong>
-                <em>Kepala UPT TIK, Universitas Nusantara Kendari</em>
-              </span>
-            </figcaption>
-          </figure>
-
-          <figure class="testi-card reveal" style="--d:80ms">
-            <span class="quote-mark" aria-hidden="true">“</span>
-            <blockquote>
-              <p>Dashboard dari Falcon mengubah cara kami mengambil keputusan. Data yang dulu butuh rekap semalam, kini tersedia dalam sekejap.</p>
-            </blockquote>
-            <figcaption>
-              <span class="avatar" aria-hidden="true">SP</span>
-              <span>
-                <strong>Sari Pratiwi</strong>
-                <em>Operational Director, PT Nusantara Logistics</em>
-              </span>
-            </figcaption>
-          </figure>
-
-          <figure class="testi-card reveal" style="--d:160ms">
-            <span class="quote-mark" aria-hidden="true">“</span>
-            <blockquote>
-              <p>Profesional, komunikatif, dan yang paling penting: janji sama dengan realisasi. Proyek kami tayang persis di tanggal yang disepakati.</p>
-            </blockquote>
-            <figcaption>
-              <span class="avatar" aria-hidden="true">BM</span>
-              <span>
-                <strong>Bayu Maulana</strong>
-                <em>Founder, Dompet Kita</em>
-              </span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════════ CTA BAND ══════════════ -->
-    <section class="section-dark cta-section">
-      <div class="container">
-        <div class="cta-band reveal">
-          <h2>Punya ide atau masalah yang perlu diselesaikan?</h2>
-          <p>Ceritakan kebutuhan Anda — konsultasi awal gratis, tanpa kewajiban, respons di hari kerja yang sama.</p>
-          <div class="cta-actions">
-            <a class="btn btn-primary" href="mailto:halo@falconstudio.id">Mulai Proyek</a>
-            <a class="btn btn-ghost" href="https://wa.me/6289514141044" target="_blank" rel="noopener">Chat via WhatsApp</a>
+      <li><a class="pf rv" href="#kontak" style="--i:1">
+        <div class="pf-media">
+          <div class="pf-mock" aria-hidden="true">
+            <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">dompetkita.id</span></div>
+            <div class="mock-body">
+              <div class="ml w40"></div><div class="ml hero-line"></div>
+              <div class="mock-accent"></div>
+              <div class="ml w85"></div><div class="ml w70"></div>
+              <div class="ml btn-mini"></div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ══════════════ FOOTER ══════════════ -->
-  <footer class="site-footer" id="kontak">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand" href="#hero" aria-label="Falcon Studio — kembali ke atas">
-            <svg class="brand-mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-              <path d="M16 3 29 29H3L16 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M16 13 22.5 25h-13L16 13Z" fill="currentColor"/>
-            </svg>
-            <span class="brand-name">Falcon<span class="brand-thin">Studio</span></span>
-          </a>
-          <p>Digital assets yang bekerja untuk bisnis Anda. Dibangun dengan presisi di Kendari, Sulawesi Tenggara.</p>
+        <div class="pf-body">
+          <div>
+            <h3>Dompet Kita</h3>
+            <span class="pf-tag">Website Fintech · Company Profile</span>
+          </div>
+          <span class="pf-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
         </div>
+      </a></li>
 
-        <nav class="footer-col" aria-label="Navigasi footer">
-          <h3>Navigasi</h3>
+      <li><a class="pf rv" href="#kontak" style="--i:2">
+        <div class="pf-media">
+          <div class="pf-mock" aria-hidden="true">
+            <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">ritelid.com</span></div>
+            <div class="mock-body">
+              <div class="ml hero-line"></div><div class="ml w40"></div>
+              <div class="mock-cols"><div></div><div></div><div></div></div>
+              <div class="mock-cols"><div></div><div></div><div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="pf-body">
+          <div>
+            <h3>Ritel ID</h3>
+            <span class="pf-tag">Toko Online · E-Commerce</span>
+          </div>
+          <span class="pf-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a></li>
+
+      <li><a class="pf rv" href="#kontak" style="--i:0">
+        <div class="pf-media">
+          <div class="pf-mock" aria-hidden="true">
+            <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">upttik.uninusantara.ac.id</span></div>
+            <div class="mock-body">
+              <div class="ml w70"></div><div class="ml hero-line"></div>
+              <div class="ml w85"></div><div class="ml w55"></div>
+              <div class="mock-cols"><div></div><div></div><div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="pf-body">
+          <div>
+            <h3>Universitas Nusantara</h3>
+            <span class="pf-tag">Sistem Layanan Akademik · Pendidikan</span>
+          </div>
+          <span class="pf-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a></li>
+
+      <li><a class="pf rv" href="#kontak" style="--i:1">
+        <div class="pf-media">
+          <div class="pf-mock" aria-hidden="true">
+            <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">kliniksehatmandiri.id</span></div>
+            <div class="mock-body">
+              <div class="ml w40"></div><div class="ml hero-line"></div>
+              <div class="mock-accent"></div>
+              <div class="ml w85"></div>
+              <div class="mock-cols"><div></div><div></div><div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="pf-body">
+          <div>
+            <h3>Klinik Sehat Mandiri</h3>
+            <span class="pf-tag">Booking &amp; Rekam Medis · Kesehatan</span>
+          </div>
+          <span class="pf-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a></li>
+
+      <li><a class="pf rv" href="#kontak" style="--i:2">
+        <div class="pf-media">
+          <div class="pf-mock" aria-hidden="true">
+            <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">sultraagro.co.id</span></div>
+            <div class="mock-body">
+              <div class="ml hero-line"></div><div class="ml w70"></div>
+              <div class="ml btn-mini"></div>
+              <div class="mock-cols"><div></div><div></div><div></div></div>
+              <div class="ml w55"></div>
+            </div>
+          </div>
+        </div>
+        <div class="pf-body">
+          <div>
+            <h3>Sultra Agro</h3>
+            <span class="pf-tag">Website Katalog · Agribisnis</span>
+          </div>
+          <span class="pf-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a></li>
+    </ul>
+
+    <div class="pf-all rv">
+      <a class="btn btn-ghost" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20bisa%20kirim%20portofolio%20lengkapnya%3F" data-wa>
+        Minta portofolio lengkap (24 proyek)
+        <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ HARGA ═══════════ -->
+<section class="sec" id="harga">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">03 — Harga</p>
+      <h2 class="hx">Harga jelas di depan. Pilih jenisnya, lalu <span>Basic atau Premium.</span></h2>
+      <p class="sx">Semua paket sekali bayar — tidak ada biaya tersembunyi. Domain dan hosting tahun pertama sudah termasuk. Setelah itu, biaya tahunan hanya perpanjangan mulai Rp 1 juta.</p>
+    </div>
+
+    <div class="tablist rv" role="tablist" aria-label="Jenis layanan">
+      <button role="tab" id="tab-lp" aria-controls="paket-lp" aria-selected="true" data-tab="lp">
+        <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 10l7-7 7 7"/><path d="M5 21h14"/></svg></span>
+        <span class="ptab-t"><b>Landing Page</b><small>Promosi &amp; iklan</small></span>
+      </button>
+      <button role="tab" id="tab-cp" aria-controls="paket-cp" aria-selected="false" tabindex="-1" data-tab="cp">
+        <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v14"/><path d="M15 10h3a2 2 0 0 1 2 2v8M2 20h20M8 8h3M8 12h3M8 16h3"/></svg></span>
+        <span class="ptab-t"><b>Company Profile</b><small>Profil usaha lengkap</small></span>
+      </button>
+      <button role="tab" id="tab-kat" aria-controls="paket-kat" aria-selected="false" tabindex="-1" data-tab="kat">
+        <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        <span class="ptab-t"><b>Katalog Produk</b><small>Dipesan via WhatsApp</small></span>
+      </button>
+      <button role="tab" id="tab-ecom" aria-controls="paket-ecom" aria-selected="false" tabindex="-1" data-tab="ecom">
+        <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg></span>
+        <span class="ptab-t"><b>Toko Online</b><small>Keranjang &amp; checkout</small></span>
+      </button>
+      <button role="tab" id="tab-sys" aria-controls="paket-sys" aria-selected="false" tabindex="-1" data-tab="sys">
+        <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></svg></span>
+        <span class="ptab-t"><b>Sistem Internal</b><small>Dashboard &amp; otomasi</small></span>
+      </button>
+      <button role="tab" id="tab-mtc" aria-controls="paket-mtc" aria-selected="false" tabindex="-1" data-tab="mtc">
+        <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0 5.9 5.9l-8.4 8.4a2.8 2.8 0 0 1-4-4l8.4-8.4"/><path d="m17 3 4 4"/></svg></span>
+        <span class="ptab-t"><b>Maintenance</b><small>Website dijaga tiap bulan</small></span>
+      </button>
+    </div>
+
+    <!-- ── Landing Page ── -->
+    <div class="panel" id="paket-lp" role="tabpanel" aria-labelledby="tab-lp" data-panel>
+      <div class="panel-head">
+        <h3>Landing Page</h3>
+        <p>Untuk promosi, iklan, dan satu penawaran utama.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <div class="plan-top"><span class="plan-name">Basic</span><span class="pill">Siap pakai</span></div>
+          <div class="plan-price"><b>Rp 1,5 juta</b><small>sekali bayar</small></div>
+          <p class="plan-desc">Kerangka desain Falcon yang terbukti konversi, warnanya disesuaikan dengan brand Anda. Cocok untuk validasi penawaran pertama.</p>
+          <hr class="plan-sep">
+          <ul class="plan-feat">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>1 halaman panjang, 6–8 bagian</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Copywriting kerangka, Anda isi kontennya</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Tombol WhatsApp &amp; form kontak</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Domain + hosting tahun pertama</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>SEO dasar &amp; Google Analytics</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>2× revisi · pendampingan 30 hari</span></li>
+          </ul>
+          <p class="plan-fine">Pengerjaan 7–10 hari kerja setelah konten diterima.</p>
+          <a class="btn btn-ghost" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20tertarik%20paket%20Landing%20Page%20Basic." data-wa>Pilih paket ini</a>
+        </article>
+
+        <article class="plan raised">
+          <div class="plan-top"><span class="plan-name">Premium</span><span class="pill solid">Paling dipilih</span></div>
+          <div class="plan-price"><b>Rp 2,5 juta</b><small>sekali bayar</small></div>
+          <p class="plan-desc">Dirancang khusus dari nol untuk brand Anda. Struktur pesan disusun bersama, bukan templat yang ditempel.</p>
+          <hr class="plan-sep">
+          <ul class="plan-feat">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Desain kustom sepenuhnya, 1 konsep arah visual</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Copywriting persuasif kami yang tulis</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Animasi scroll &amp; interaksi halus</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Domain + hosting tahun pertama</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>SEO on-page, sitemap, Speed Optimized</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>4× revisi · pendampingan 60 hari</span></li>
+          </ul>
+          <p class="plan-fine">Pengerjaan 12–18 hari kerja termasuk penyusunan copy.</p>
+          <a class="btn btn-green" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20tertarik%20paket%20Landing%20Page%20Premium." data-wa>Pilih paket ini</a>
+        </article>
+      </div>
+    </div>
+
+    <!-- ── Company Profile ── -->
+    <div class="panel" id="paket-cp" role="tabpanel" aria-labelledby="tab-cp" data-panel hidden>
+      <div class="panel-head">
+        <h3>Company Profile</h3>
+        <p>Website usaha lengkap: profil, layanan, tim, dan kontak.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <div class="plan-top"><span class="plan-name">Basic</span><span class="pill">Siap pakai</span></div>
+          <div class="plan-price"><b>Rp 2,5 juta</b><small>sekali bayar</small></div>
+          <p class="plan-desc">Lima halaman inti dengan struktur rapi, mudah diperbarui, dan siap menerima trafik pencarian.</p>
+          <hr class="plan-sep">
+          <ul class="plan-feat">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>5 halaman: Home, Tentang, Layanan, Galeri, Kontak</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Desain menyesuaikan logo &amp; warna brand</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Email bisnis (nama@domainanda.com)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Domain + hosting tahun pertama</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>SEO dasar &amp; Google Business Profile</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>2× revisi · pendampingan 30 hari</span></li>
+          </ul>
+          <p class="plan-fine">Pengerjaan 2–3 minggu kerja.</p>
+          <a class="btn btn-ghost" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20tertarik%20paket%20Company%20Profile%20Basic." data-wa>Pilih paket ini</a>
+        </article>
+
+        <article class="plan raised">
+          <div class="plan-top"><span class="plan-name">Premium</span><span class="pill solid">Paling dipilih</span></div>
+          <div class="plan-price"><b>Rp 4,5 juta</b><small>sekali bayar</small></div>
+          <p class="plan-desc">Website usaha yang lengkap dengan CMS — tim Anda bisa menambah layanan, artikel, dan foto kapan saja.</p>
+          <hr class="plan-sep">
+          <ul class="plan-feat">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>10 halaman termasuk Blog / Berita</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Desain kustom penuh + arah visual</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>CMS: kelola halaman &amp; artikel sendiri</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Email bisnis (5 akun) + pendaftaran Google</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>SEO on-page, sitemap, Analytics, Search Console</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>4× revisi · pelatihan CMS · pendampingan 60 hari</span></li>
+          </ul>
+          <p class="plan-fine">Pengerjaan 3–4 minggu kerja.</p>
+          <a class="btn btn-green" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20tertarik%20paket%20Company%20Profile%20Premium." data-wa>Pilih paket ini</a>
+        </article>
+      </div>
+    </div>
+
+    <!-- ── Katalog ── -->
+    <div class="panel" id="paket-kat" role="tabpanel" aria-labelledby="tab-kat" data-panel hidden>
+      <div class="panel-head">
+        <h3>Website Katalog Produk</h3>
+        <p>Produk tampil rapi, pesanan masuk lewat WhatsApp.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <div class="plan-top"><span class="plan-name">Basic</span><span class="pill">Siap pakai</span></div>
+          <div class="plan-price"><b>Rp 3,5 juta</b><small>sekali bayar</small></div>
+          <p class="plan-desc">Etalase produk yang bisa dicari dan difilter. Cocok untuk toko yang proses jualannya sudah lewat chat.</p>
+          <hr class="plan-sep">
+          <ul class="plan-feat">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Hingga 60 produk, 6 kategori</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Pencarian &amp; filter kategori</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Tombol pesan WhatsApp per produk</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Domain + hosting tahun pertama</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>SEO produk dasar</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>2× revisi · pendampingan 30 hari</span></li>
+          </ul>
+          <p class="plan-fine">Input produk hingga 60 item kami bantu di awal.</p>
+          <a class="btn btn-ghost" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20tertarik%20paket%20Katalog%20Produk%20Basic." data-wa>Pilih paket ini</a>
+        </article>
+
+        <article class="plan raised">
+          <div class="plan-top"><span class="plan-name">Premium</span><span class="pill solid">Paling dipilih</span></div>
+          <div class="plan-price"><b>Rp 6 juta</b><small>sekali bayar</small></div>
+          <p class="plan-desc">Katalog besar dengan CMS, varian produk, dan integrasi WhatsApp Business API agar pesanan tercatat rapi.</p>
+          <hr class="plan-sep">
+          <ul class="plan-feat">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Produk tanpa batas, kategori bertingkat</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Varian, stok, dan harga grosir</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Integrasi WhatsApp Business API</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>CMS + import produk via Excel</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>SEO produk, feed Google Merchant, Analytics</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>4× revisi · pelatihan · pendampingan 60 hari</span></li>
+          </ul>
+          <p class="plan-fine">Biaya WhatsApp Business API dibayar terpisah ke penyedia.</p>
+          <a class="btn btn-green" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20tertarik%20paket%20Katalog%20Produk%20Premium." data-wa>Pilih paket ini</a>
+        </article>
+      </div>
+    </div>
+
+    <!-- ── Toko Online ── -->
+    <div class="panel" id="paket-ecom" role="tabpanel" aria-labelledby="tab-ecom" data-panel hidden>
+      <div class="panel-head">
+        <h3>Toko Online</h3>
+        <p>Jualan lengkap dengan keranjang, pembayaran, dan pengiriman.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <div class="plan-top"><span class="plan-name">Basic</span><span class="pill">Siap pakai</span></div>
+          <div class="plan-price"><b>Rp 6 juta</b><small>sekali bayar</small></div>
+          <p class="plan-desc">Toko yang siap menerima pesanan dan pembayaran online dalam beberapa minggu, tanpa biaya komisi marketplace.</p>
+          <hr class="plan-sep">
+          <ul class="plan-feat">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Hingga 150 produk, keranjang &amp; checkout</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Payment gateway (Midtrans / Xendit)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Ongkir otomatis (RajaOngkir)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Domain + hosting tahun pertama</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Notifikasi pesanan via email &amp; WhatsApp</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>3× revisi · pelatihan admin · pendampingan 60 hari</span></li>
+          </ul>
+          <p class="plan-fine">Pengerjaan 4–6 minggu kerja.</p>
+          <a class="btn btn-ghost" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20tertarik%20paket%20Toko%20Online%20Basic." data-wa>Pilih paket ini</a>
+        </article>
+
+        <article class="plan raised">
+          <div class="plan-top"><span class="plan-name">Premium</span><span class="pill solid">Paling dipilih</span></div>
+          <div class="plan-price"><b>Rp 12 juta</b><small>sekali bayar</small></div>
+          <p class="plan-desc">Toko dengan multi-gudang, diskon bertingkat, dan dashboard penjualan. Untuk brand yang serius tumbuh.</p>
+          <hr class="plan-sep">
+          <ul class="plan-feat">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Produk tanpa batas, multi-gudang &amp; stok per lokasi</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Voucher, flash sale, diskon bertingkat</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Akun pelanggan, wishlist, dan ulasan produk</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Dashboard penjualan &amp; laporan stok</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Integrasi marketplace, pixel iklan, SEO produk</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>6× revisi · pelatihan lanjutan · pendampingan 90 hari</span></li>
+          </ul>
+          <p class="plan-fine">Pengerjaan 6–10 minggu kerja.</p>
+          <a class="btn btn-green" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20tertarik%20paket%20Toko%20Online%20Premium." data-wa>Pilih paket ini</a>
+        </article>
+      </div>
+    </div>
+
+    <!-- ── Sistem Internal ── -->
+    <div class="panel" id="paket-sys" role="tabpanel" aria-labelledby="tab-sys" data-panel hidden>
+      <div class="panel-head">
+        <h3>Sistem Internal</h3>
+        <p>Aplikasi web untuk mengganti spreadsheet dan proses manual.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <div class="plan-top"><span class="plan-name">Basic</span><span class="pill">Satu modul</span></div>
+          <div class="plan-price"><b>Rp 12 juta</b><small>mulai dari</small></div>
+          <p class="plan-desc">Satu alur kerja inti: pencatatan, approval, atau laporan. Titik awal yang aman sebelum memperluas sistem.</p>
+          <hr class="plan-sep">
+          <ul class="plan-feat">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>1 modul + dashboard ringkas</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Login, peran &amp; hak akses (3 level)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Ekspor laporan ke Excel &amp; PDF</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Server &amp; deployment setup</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Dokumentasi teknis &amp; pelatihan tim</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Garansi perbaikan bug 60 hari</span></li>
+          </ul>
+          <p class="plan-fine">Pengerjaan 6–8 minggu. Biaya server terpisah, mulai Rp 150 ribu/bulan.</p>
+          <a class="btn btn-ghost" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20ingin%20diskusi%20Sistem%20Internal%20Basic." data-wa>Diskusikan kebutuhan</a>
+        </article>
+
+        <article class="plan raised">
+          <div class="plan-top"><span class="plan-name">Arsitektur &amp; Scale</span><span class="pill solid">Untuk tim</span></div>
+          <div class="plan-price"><b>Rp 32 juta</b><small>mulai dari</small></div>
+          <p class="plan-desc">Beberapa modul terintegrasi, audit arsitektur, dan infrastruktur yang siap menerima pertumbuhan pengguna.</p>
+          <hr class="plan-sep">
+          <ul class="plan-feat">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>3–6 modul terintegrasi + API publik</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Audit &amp; desain arsitektur, diagram sistem</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Migrasi data dari spreadsheet / sistem lama</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>CI/CD, staging, monitoring &amp; backup dijadwalkan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Load test &amp; strategi scaling</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Retainer WebCare+ opsional setelah serah terima</span></li>
+          </ul>
+          <p class="plan-fine">Estimasi final setelah sesi scoping 60 menit gratis.</p>
+          <a class="btn btn-green" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20ingin%20sesi%20scoping%20Sistem%20Internal." data-wa>Jadwalkan scoping</a>
+        </article>
+      </div>
+    </div>
+
+    <!-- ── Maintenance ── -->
+    <div class="panel" id="paket-mtc" role="tabpanel" aria-labelledby="tab-mtc" data-panel hidden>
+      <div class="panel-head">
+        <h3>Maintenance — WebCare</h3>
+        <p>Website yang dijaga rutin jauh lebih murah daripada yang diperbaiki setelah tumbang.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <div class="plan-top"><span class="plan-name">WebCare</span><span class="pill">Bulanan</span></div>
+          <div class="plan-price"><b>Rp 350 ribu</b><small>/ bulan</small></div>
+          <p class="plan-desc">Perawatan rutin agar website tetap aman, cepat, dan bisa dihubungi — tanpa Anda perlu memikirkannya.</p>
+          <hr class="plan-sep">
+          <ul class="plan-feat">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Update konten 4× per bulan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Backup harian + monitoring uptime 24/7</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Update keamanan &amp; SSL otomatis</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Perbaikan error &amp; bug kecil</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Laporan performa bulanan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Respons maksimal 1×24 jam kerja</span></li>
+          </ul>
+          <p class="plan-fine">Kontrak minimum 3 bulan. Hosting sudah termasuk.</p>
+          <a class="btn btn-ghost" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20ingin%20ikut%20WebCare." data-wa>Ambil WebCare</a>
+        </article>
+
+        <article class="plan raised">
+          <div class="plan-top"><span class="plan-name">WebCare+</span><span class="pill solid">Paling dipilih</span></div>
+          <div class="plan-price"><b>Rp 900 ribu</b><small>/ bulan</small></div>
+          <p class="plan-desc">WebCare plus pengerjaan fitur baru setiap bulan — website Anda terus berkembang tanpa proyek terpisah.</p>
+          <hr class="plan-sep">
+          <ul class="plan-feat">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Semua layanan WebCare</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>8 jam kerja pengembangan fitur per bulan</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Update konten tanpa batas wajar</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Optimasi SEO &amp; kecepatan tiap kuartal</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Prioritas antrean &amp; jalur WhatsApp langsung</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>Respons maksimal 4 jam kerja</span></li>
+          </ul>
+          <p class="plan-fine">Kontrak minimum 3 bulan. Jam kerja tidak hangus, diakumulasi 1 bulan.</p>
+          <a class="btn btn-green" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20ingin%20ikut%20WebCare%2B." data-wa>Ambil WebCare+</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="harga-note rv">
+      <p>Butuh kombinasi — misalnya website + iklan, atau sistem + server?</p>
+      <a class="textlink" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20butuh%20kombinasi%20layanan." data-wa>
+        Minta penawaran khusus
+        <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PROSES ═══════════ -->
+<section class="sec band" id="proses">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">04 — Cara Kerja</p>
+      <h2 class="hx">Empat langkah, tanpa drama.</h2>
+      <p class="sx">Anda selalu tahu posisi proyek Anda. Setiap tahap punya hasil yang bisa Anda lihat dan setujui sebelum lanjut ke tahap berikutnya.</p>
+    </div>
+
+    <ol class="steps">
+      <li><article class="c2 step rv hov" style="--i:0">
+        <div class="step-top">
+          <span class="step-n">Langkah 01</span>
+          <span class="tile tile-sm" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-4-.9L3 21l1.9-4.9A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"/></svg></span>
+        </div>
+        <h3>Diskusi &amp; scoping</h3>
+        <p>Kami dengar dulu masalahnya, bukan langsung menjual paket. Hasilnya: rekomendasi bentuk website atau sistem yang paling efisien untuk tujuan Anda.</p>
+        <div class="step-meta">Gratis · 30–60 menit</div>
+      </article></li>
+
+      <li><article class="c2 step rv hov" style="--i:1">
+        <div class="step-top">
+          <span class="step-n">Langkah 02</span>
+          <span class="tile tile-sm" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg></span>
+        </div>
+        <h3>Desain &amp; struktur</h3>
+        <p>Kami susun kerangka halaman dan arah visual, lalu kirim mockup untuk Anda tinjau. Tidak ada satu baris kode pun ditulis sebelum Anda setuju.</p>
+        <div class="step-meta">2× revisi termasuk</div>
+      </article></li>
+
+      <li><article class="c2 step rv hov" style="--i:2">
+        <div class="step-top">
+          <span class="step-n">Langkah 03</span>
+          <span class="tile tile-sm" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span>
+        </div>
+        <h3>Build &amp; uji</h3>
+        <p>Desain jadi kode. Anda menerima tautan staging untuk mencoba sendiri di ponsel dan laptop — sementara kami menguji kecepatan, aksesibilitas, dan keamanan.</p>
+        <div class="step-meta">Update progres tiap 3 hari</div>
+      </article></li>
+
+      <li><article class="c2 step rv hov" style="--i:3">
+        <div class="step-top">
+          <span class="step-n">Langkah 04</span>
+          <span class="tile tile-sm" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5 3 21l4.5-1.5M14 4l6 6M9.5 8.5 15.5 2.5l6 6-6 6-2.5-2.5"/><path d="m12 12-9 9"/></svg></span>
+        </div>
+        <h3>Tayang &amp; serah terima</h3>
+        <p>Website naik ke domain Anda, disertai pelatihan, dokumentasi, dan akses penuh. Setelah itu terserah Anda — mau dikelola sendiri atau lanjut WebCare.</p>
+        <div class="step-meta">Akses 100% milik Anda</div>
+      </article></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══════════ KENAPA KAMI ═══════════ -->
+<section class="sec" id="kenapa">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">05 — Kenapa Kami</p>
+      <h2 class="hx">Alasan tim dan pemilik bisnis memilih kami.</h2>
+      <p class="sx">Bukan karena termurah. Karena pekerjaan kami bisa diperiksa, diukur, dan dipertanggungjawabkan setelah serah terima.</p>
+    </div>
+
+    <ul class="why-grid">
+      <li><article class="c2 why rv hov" style="--i:0">
+        <span class="tile" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+        <h3>Rilis tepat waktu</h3>
+        <p>Tanggal tayang ditulis di proposal, bukan dijanjikan lisan. Dari 64 proyek, 60 tayang sesuai atau lebih cepat dari jadwal.</p>
+      </article></li>
+
+      <li><article class="c2 why rv hov" style="--i:1">
+        <span class="tile" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4 6v6c0 5 3.4 8.4 8 9.5 4.6-1.1 8-4.5 8-9.5V6l-8-3.5Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg></span>
+        <h3>Kode dan akses milik Anda</h3>
+        <p>Tidak ada penyanderaan. Repository, hosting, domain, dan seluruh file diserahkan setelah pelunasan, lengkap dengan dokumentasi.</p>
+      </article></li>
+
+      <li><article class="c2 why rv hov" style="--i:2">
+        <span class="tile" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></span>
+        <h3>Diukur, bukan diklaim</h3>
+        <p>Setiap serah terima disertai skor Lighthouse, laporan ukuran aset, dan hasil uji di perangkat nyata. Anda bisa mengulang pengukurannya sendiri.</p>
+      </article></li>
+
+      <li><article class="c2 why rv hov" style="--i:3">
+        <span class="tile" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"/><circle cx="9.5" cy="7" r="3.5"/><path d="M22 20v-1.5a4 4 0 0 0-3-3.8M16 3.7a4 4 0 0 1 0 6.6"/></svg></span>
+        <h3>Satu tim, satu penanggung jawab</h3>
+        <p>Anda bicara dengan orang yang benar-benar mengerjakan proyek, bukan perantara. Pertanyaan teknis dijawab oleh yang menulis kodenya.</p>
+      </article></li>
+
+      <li><article class="c2 why rv hov" style="--i:4">
+        <span class="tile" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h4l3-10 3 14 2.5-8H21"/></svg></span>
+        <h3>Dibangun untuk tumbuh</h3>
+        <p>Struktur data dan arsitektur dipilih dengan pertimbangan 2–3 tahun ke depan, bukan hanya kebutuhan hari ini saja.</p>
+      </article></li>
+
+      <li><article class="c2 why rv hov" style="--i:5">
+        <span class="tile" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5 7 4-14L16 12h5"/></svg></span>
+        <h3>Tetap ada setelah tayang</h3>
+        <p>Pendampingan 30–90 hari termasuk di semua paket. Website tumbang pukul dua pagi? Ada nomor yang bisa dihubungi.</p>
+      </article></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ TIM ═══════════ -->
+<section class="sec band" id="tim">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">06 — Tim</p>
+      <h2 class="hx">Orang-orang di balik karyanya.</h2>
+      <p class="sx">Tim kecil yang sengaja dijaga kecil — supaya setiap proyek tetap dikerjakan orang yang sama dari awal hingga akhir.</p>
+    </div>
+
+    <ul class="team-grid">
+      <li><article class="c2 member rv hov" style="--i:0">
+        <div class="member-ava" aria-hidden="true">FA</div>
+        <h3>Fachrul Amri</h3>
+        <p class="member-role">Founder &amp; Lead Engineer</p>
+        <p>Menentukan arah teknis dan menulis bagian tersulit dari setiap sistem. 8 tahun membangun aplikasi web.</p>
+      </article></li>
+
+      <li><article class="c2 member rv hov" style="--i:1">
+        <div class="member-ava" aria-hidden="true">RN</div>
+        <h3>Rahmat Nugraha</h3>
+        <p class="member-role">Backend &amp; Arsitektur</p>
+        <p>Merancang struktur data, API, dan alur integrasi. Spesialis sistem yang harus tetap jalan saat trafik naik.</p>
+      </article></li>
+
+      <li><article class="c2 member rv hov" style="--i:2">
+        <div class="member-ava" aria-hidden="true">SA</div>
+        <h3>Siti Aisyah</h3>
+        <p class="member-role">Desain &amp; Antarmuka</p>
+        <p>Menerjemahkan proses bisnis menjadi layar yang bisa dipakai tanpa manual. Latar belakang desain komunikasi visual.</p>
+      </article></li>
+
+      <li><article class="c2 member rv hov" style="--i:3">
+        <div class="member-ava" aria-hidden="true">BP</div>
+        <h3>Bayu Pratama</h3>
+        <p class="member-role">Infrastruktur &amp; Keamanan</p>
+        <p>Menjaga server, deployment, dan backup. Yang memastikan angka uptime 99,9% bukan sekadar klaim di halaman ini.</p>
+      </article></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ TESTIMONI ═══════════ -->
+<section class="sec" id="testimoni">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">07 — Testimoni</p>
+      <h2 class="hx">Apa kata mereka yang sudah bekerja dengan kami.</h2>
+    </div>
+
+    <ul class="tst-grid">
+      <li><article class="c2 tst rv hov" style="--i:0">
+        <span class="tst-mark" aria-hidden="true">&ldquo;</span>
+        <blockquote>Sistem layanan akademik yang dibangun Falcon berjalan tanpa satu hari pun downtime selama tahun ajaran. Tim mereka paham prioritas institusi pendidikan.</blockquote>
+        <div class="tst-by">
+          <span class="tst-ava" aria-hidden="true">AH</span>
+          <div><b>Andi Hakim</b><small>Kepala UPT TIK, Universitas Nusantara Kendari</small></div>
+        </div>
+      </article></li>
+
+      <li><article class="c2 tst rv hov" style="--i:1">
+        <span class="tst-mark" aria-hidden="true">&ldquo;</span>
+        <blockquote>Dashboard dari Falcon mengubah cara kami mengambil keputusan. Data yang dulu butuh rekap semalam, kini tersedia dalam sekejap.</blockquote>
+        <div class="tst-by">
+          <span class="tst-ava" aria-hidden="true">SP</span>
+          <div><b>Sari Pratiwi</b><small>Operational Director, PT Nusantara Logistics</small></div>
+        </div>
+      </article></li>
+
+      <li><article class="c2 tst rv hov" style="--i:2">
+        <span class="tst-mark" aria-hidden="true">&ldquo;</span>
+        <blockquote>Profesional, komunikatif, dan yang paling penting: janji sama dengan realisasi. Proyek kami tayang persis di tanggal yang disepakati.</blockquote>
+        <div class="tst-by">
+          <span class="tst-ava" aria-hidden="true">BM</span>
+          <div><b>Bayu Maulana</b><small>Founder, Dompet Kita</small></div>
+        </div>
+      </article></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<section class="sec band" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">08 — FAQ</p>
+      <h2 class="hx">Pertanyaan yang sering muncul.</h2>
+      <p class="sx">Belum terjawab? Tanya langsung lewat WhatsApp — dijawab orang yang mengerjakan proyek, bukan bot.</p>
+    </div>
+
+    <div class="faq-list rv">
+      <details open>
+        <summary>Berapa lama proses pembuatan website?</summary>
+        <p>Landing page 7–10 hari kerja, company profile 2–3 minggu, katalog produk 3–4 minggu, toko online 4–6 minggu, dan sistem internal 6–12 minggu. Timeline final ditulis di proposal sebelum proyek dimulai, termasuk tenggat dari sisi Anda untuk mengirim konten.</p>
+      </details>
+      <details>
+        <summary>Apakah harga sudah termasuk domain dan hosting?</summary>
+        <p>Ya. Domain <code>.com</code> atau <code>.id</code> dan hosting tahun pertama sudah termasuk di semua paket website. Tahun berikutnya perpanjangan mulai Rp 1 juta per tahun — kami tidak menaikkan harga secara diam-diam.</p>
+      </details>
+      <details>
+        <summary>Bagaimana sistem pembayarannya?</summary>
+        <p>Tiga tahap: 40% saat proyek disepakati, 40% saat desain disetujui, dan 20% saat website tayang. Untuk sistem internal, pembayaran menyesuaikan milestone modul agar risiko Anda lebih kecil.</p>
+      </details>
+      <details>
+        <summary>Berapa kali revisi yang saya dapat?</summary>
+        <p>Dua putaran revisi di tahap desain dan dua putaran di tahap pengembangan — cukup untuk sebagian besar proyek. Jumlah revisi tertulis di setiap paket. Perubahan besar pada ruang lingkup akan dikenakan biaya tambahan, tapi kami selalu sampaikan lebih dulu, tertulis.</p>
+      </details>
+      <details>
+        <summary>Apa bedanya paket Basic dan Premium?</summary>
+        <p>Basic memakai kerangka desain siap pakai Falcon yang warnanya disesuaikan dengan brand Anda — cepat dan hemat. Premium dirancang khusus dari nol, dengan halaman, fitur, dan copywriting yang lebih lengkap.</p>
+      </details>
+      <details>
+        <summary>Apakah saya bisa mengubah isi website sendiri?</summary>
+        <p>Bisa. Paket Premium dan toko online sudah memakai CMS yang ramah pengguna — tanpa pengetahuan teknis. Kami sertakan sesi pelatihan singkat dan video panduan untuk tim Anda.</p>
+      </details>
+      <details>
+        <summary>Bagaimana dengan SEO dan Google?</summary>
+        <p>Setiap website sudah SEO-ready: struktur heading rapi, meta tag, sitemap, kecepatan muat, dan mobile friendly. Paket Premium termasuk pendaftaran Google Search Console, Google Analytics, dan Google Business Profile dengan email bisnis.</p>
+      </details>
+      <details>
+        <summary>Website-nya milik siapa?</summary>
+        <p>Semua file, akses hosting, domain, dan repository menjadi milik Anda setelah pelunasan. Hak cipta atas kode yang kami tulis dialihkan ke Anda; kami hanya meminta izin memamerkannya di portofolio.</p>
+      </details>
+      <details>
+        <summary>Bisa lanjut maintenance setelah website tayang?</summary>
+        <p>Bisa. WebCare mulai Rp 350 ribu per bulan mencakup update konten, backup harian, monitoring, dan perbaikan kecil. WebCare+ menambahkan jam pengembangan fitur baru setiap bulan.</p>
+      </details>
+      <details>
+        <summary>Melayani klien di luar Kendari?</summary>
+        <p>Ya, seluruh proses bisa berjalan online. Kami sudah mengerjakan proyek untuk klien di Jakarta, Makassar, Surabaya, dan Balikpapan. Rapat dilakukan lewat Google Meet atau Zoom, dan dokumen dikirim digital.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CTA ═══════════ -->
+<section class="sec tight" id="kontak">
+  <div class="wrap">
+    <div class="cta-box rv">
+      <p class="pill solid" style="align-self:flex-start"><i></i> Konsultasi awal gratis</p>
+      <h2 class="hl">Punya ide atau masalah yang <span>perlu diselesaikan?</span></h2>
+      <p>Ceritakan kebutuhan Anda. Kami balas dengan rekomendasi jujur — termasuk kalau ternyata Anda belum butuh website baru. Respons di hari kerja yang sama.</p>
+      <div class="cta-actions">
+        <a class="btn btn-lime" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20ingin%20konsultasi%20proyek." data-wa>
+          Mulai proyek
+          <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost cta-glow-ghost" href="mailto:halo@falconstudio.id">halo@falconstudio.id</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-in">
+      <div class="ft-about">
+        <a href="/" class="logo" aria-label="Falcon Studio — beranda">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false"><path d="M12 2.5 21.5 21h-6.4L12 14.6 8.9 21H2.5L12 2.5Z" fill="currentColor"/></svg>
+          </span>
+          <span class="logo-text">Falcon Studio<small>Web · Sistem · Infra</small></span>
+        </a>
+        <p>Website, sistem internal, arsitektur software, dan infrastruktur server untuk bisnis Indonesia. Berkantor di Kendari, Sulawesi Tenggara. Semua pembahasan lewat WhatsApp.</p>
+        <div class="ft-social">
+          <a href="https://instagram.com/falconstudio" aria-label="Instagram Falcon Studio" rel="noopener" target="_blank">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+          </a>
+          <a href="https://linkedin.com/company/falconstudio" aria-label="LinkedIn Falcon Studio" rel="noopener" target="_blank">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="https://github.com/falconstudio" aria-label="GitHub Falcon Studio" rel="noopener" target="_blank">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3-.3 6.2-1.5 6.2-6.7A5.2 5.2 0 0 0 19.8 5a4.9 4.9 0 0 0-.1-3.6s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.6 0C7-1 5.9-.7 5.9-.7A4.9 4.9 0 0 0 5.8 2.9 5.2 5.2 0 0 0 4.3 6.5c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-1 2.6V22"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="ft-h">Navigasi</p>
+        <nav class="ft-links" aria-label="Navigasi footer">
           <a href="#layanan">Layanan</a>
           <a href="#portofolio">Portofolio</a>
-          <a href="#proses">Proses</a>
+          <a href="#harga">Harga</a>
+          <a href="#proses">Cara Kerja</a>
           <a href="#kenapa">Kenapa Kami</a>
-          <a href="#tim">Tim</a>
           <a href="#faq">FAQ</a>
         </nav>
-
-        <div class="footer-col">
-          <h3>Kontak</h3>
-          <a href="mailto:halo@falconstudio.id">halo@falconstudio.id</a>
-          <a href="https://wa.me/6289514141044" target="_blank" rel="noopener">+62 895-1414-1044</a>
-          <p class="footer-addr">Jl. Dr. Ratulangi No. 45, Kendari,<br>Sulawesi Tenggara 93124</p>
-        </div>
-
-        <div class="footer-col">
-          <h3>Perusahaan</h3>
-          <a href="privacy.html">Kebijakan Privasi</a>
-          <a href="terms.html">Syarat &amp; Ketentuan</a>
-        </div>
       </div>
 
-      <div class="footer-bottom">
-        <p>© <span id="year">2026</span> Falcon Studio. Seluruh hak cipta dilindungi.</p>
-        <div class="socials">
-          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg>
+      <div>
+        <p class="ft-h">Kontak</p>
+        <div class="ft-ct">
+          <a href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20ingin%20bahas%20proyek." data-wa>
+            <span class="tile tile-sm" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.9.53 3.68 1.46 5.2L2 22l5.1-1.62a9.8 9.8 0 0 0 4.94 1.33c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm5.75 13.9c-.24.68-1.4 1.3-1.94 1.34-.54.05-1.03-.24-1.66-.49-.63-.24-2.9-1.13-4.02-3.06-.44-.75-.8-1.6-.8-2.5 0-.9.47-1.34.63-1.53.17-.2.36-.24.6-.24h.43c.14 0 .33-.05.5.38.17.43.6 1.47.65 1.57.05.1.08.22.01.36-.07.14-.33.5-.5.69-.17.2-.26.3-.14.53.12.24.53.9 1.14 1.46.78.72 1.42.95 1.66 1.06.24.12.38.1.52-.06.14-.15.6-.7.76-.94.17-.24.33-.2.55-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.6-.18 1.28Z"/></svg></span>
+            <span><small>WhatsApp</small>+62 851-0000-1044</span>
           </a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 0 0-4 0"/></svg>
+          <a href="mailto:halo@falconstudio.id">
+            <span class="tile tile-sm" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <span><small>Email</small>halo@falconstudio.id</span>
           </a>
-          <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
-          </a>
-          <a href="mailto:halo@falconstudio.id" aria-label="Email">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <a href="https://maps.google.com/?q=Kendari,Sulawesi+Tenggara" rel="noopener" target="_blank">
+            <span class="tile tile-sm" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <span><small>Kantor</small>Kendari, Sulawesi Tenggara</span>
           </a>
         </div>
       </div>
     </div>
-  </footer>
 
-  <script src="js/main.js"></script>
+    <div class="ft-bar">
+      <span>&copy; <span data-year>2026</span> Falcon Studio. Dibangun di Kendari.</span>
+      <div class="ft-bar-links">
+        <a href="/privacy.html">Kebijakan Privasi</a>
+        <a href="/terms.html">Ketentuan Layanan</a>
+        <a href="https://wa.me/6285100001044" data-wa>WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6285100001044?text=Halo%20Falcon%2C%20saya%20ingin%20bahas%20proyek." data-wa data-wa-float aria-label="Chat WhatsApp Falcon Studio">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.9.53 3.68 1.46 5.2L2 22l5.1-1.62a9.8 9.8 0 0 0 4.94 1.33c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm5.75 13.9c-.24.68-1.4 1.3-1.94 1.34-.54.05-1.03-.24-1.66-.49-.63-.24-2.9-1.13-4.02-3.06-.44-.75-.8-1.6-.8-2.5 0-.9.47-1.34.63-1.53.17-.2.36-.24.6-.24h.43c.14 0 .33-.05.5.38.17.43.6 1.47.65 1.57.05.1.08.22.01.36-.07.14-.33.5-.5.69-.17.2-.26.3-.14.53.12.24.53.9 1.14 1.46.78.72 1.42.95 1.66 1.06.24.12.38.1.52-.06.14-.15.6-.7.76-.94.17-.24.33-.2.55-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.6-.18 1.28Z"/></svg>
+  <span>Chat WhatsApp</span>
+</a>
+
+<script src="js/main.js" defer></script>
 </body>
 </html>
