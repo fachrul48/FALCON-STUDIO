@@ -1044,8 +1044,9 @@ a.c2:hover, .c2.hov:hover {
 /* tanpa JS: konten & tab tetap terlihat */
 html.no-js .rv { opacity: 1; transform: none; filter: none; }
 html.no-js .tablist { display: none; }
-html.no-js .pgroup { display: block !important; }
-html.no-js .pgroup + .pgroup { margin-top: 40px; }
+/* semua paket ditumpuk berurutan — atribut [hidden] pada panel dilawan dengan !important */
+html.no-js [data-panel] { display: block !important; }
+html.no-js [data-panel] + [data-panel] { margin-top: 22px; }
 html.no-js .menu-btn { display: none; }
 
 /* ═══════════════ Halaman legal / 404 ═══════════════ */
