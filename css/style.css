@@ -35,9 +35,9 @@
 
   /* teks */
   --fg: #0d0d0d;
-  --soft: #bff549;
-  --grey: #bff549;
-  --nav: #bff549;
+  --soft: #45484d;
+  --grey: #6b6e73;
+  --nav: #45484d;
 
   /* garis */
   --line: #00000017;
@@ -59,7 +59,7 @@
 
   /* komponen */
   --pill-bg: #00000012;
-  --pill-fg: #bff549;
+  --pill-fg: #2e3136;
   --hd-bg: #f5f5f7d1;
   --hero-1: #dadde2;
   --hero-2: #e9ebef;
@@ -95,9 +95,9 @@
   --panel-bg: #0a0b0d;
 
   --fg: #f2f4f0;
-  --soft: #bff549;
-  --grey: #bff549;
-  --nav: #bff549;
+  --soft: #45484d;
+  --grey: #6b6e73;
+  --nav: #45484d;
 
   --line: #ffffff14;
   --line-2: #3a3d40;
