@@ -11,6 +11,149 @@
   root.classList.remove('no-js');
   root.classList.add('js-rv');
 
+  /* ───────────── 0. Robot pendamping global ───────────── */
+  /* Robot disuntik lewat JS agar cukup satu sumber kode untuk 4 halaman.
+     Bersifat dekoratif + pembantu: bisa di-minimize, pesannya kontekstual. */
+  var slideWatchers = [];
+  function notifySlide(i) {
+    slideWatchers.forEach(function (fn) { fn(i); });
+  }
+
+  (function () {
+    var BOT_SVG = '' +
+      '<svg class="bot-svg" viewBox="0 0 240 260" focusable="false">' +
+        '<g class="bot-antenna">' +
+          '<path d="M120 52V28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>' +
+          '<circle class="bot-tip" cx="120" cy="22" r="7" fill="var(--lime)"/>' +
+        '</g>' +
+        '<rect x="24" y="112" width="16" height="40" rx="7" fill="currentColor" opacity=".55"/>' +
+        '<rect x="200" y="112" width="16" height="40" rx="7" fill="currentColor" opacity=".55"/>' +
+        '<rect x="44" y="52" width="152" height="132" rx="34" fill="var(--bot-shell)" stroke="currentColor" stroke-width="3"/>' +
+        '<rect x="62" y="76" width="116" height="80" rx="22" fill="var(--bot-face)"/>' +
+        '<g class="bot-eyes">' +
+          '<ellipse class="bot-eye" cx="98" cy="112" rx="11" ry="14" fill="var(--lime)"/>' +
+          '<ellipse class="bot-eye" cx="142" cy="112" rx="11" ry="14" fill="var(--lime)"/>' +
+        '</g>' +
+        '<rect class="bot-mouth" x="108" y="136" width="24" height="4" rx="2" fill="var(--lime)" opacity=".8"/>' +
+        '<circle cx="80" cy="140" r="3.5" fill="var(--lime)" opacity=".45"/>' +
+        '<circle cx="160" cy="140" r="3.5" fill="var(--lime)" opacity=".45"/>' +
+        '<rect x="104" y="184" width="32" height="16" rx="6" fill="currentColor" opacity=".5"/>' +
+        '<rect x="70" y="196" width="100" height="46" rx="18" fill="var(--bot-shell)" stroke="currentColor" stroke-width="3"/>' +
+        '<circle class="bot-core" cx="120" cy="219" r="9" fill="var(--lime)"/>' +
+        '<g class="bot-arm-l"><rect x="50" y="198" width="14" height="38" rx="7" fill="currentColor" opacity=".6"/></g>' +
+        '<g class="bot-arm-r"><rect x="176" y="198" width="14" height="38" rx="7" fill="currentColor" opacity=".6"/></g>' +
+      '</svg>';
+
+    var MSG = {
+      hero: 'Halo! Saya Falcon Bot 👋',
+      layanan: 'Butuh website atau sistem?',
+      portofolio: 'Ini proyek nyata kami.',
+      harga: 'Bingung pilih paket? Tanya saja.',
+      proses: 'Prosesnya jelas, tanpa drama.',
+      kenapa: 'Kode & akses tetap milik Anda.',
+      testimoni: 'Kata mereka tentang kami.',
+      faq: 'Ada yang belum terjawab?',
+      kontak: 'Yuk, mulai proyeknya!'
+    };
+
+    var MIN_KEY = 'falcon-bot-min';
+    var host = document.createElement('div');
+    host.className = 'bot-companion';
+    host.setAttribute('data-bot-companion', '');
+    host.innerHTML =
+      '<div class="bot-companion-inner">' +
+        '<p class="bot-bubble" data-companion-bubble aria-hidden="true">Halo! 👋</p>' +
+        '<button class="bot-companion-btn" type="button" data-companion-toggle ' +
+          'aria-label="Sembunyikan robot pendamping" aria-expanded="true">' +
+          '<span class="bot" data-bot aria-hidden="true">' +
+            '<span class="bot-float">' + BOT_SVG + '<span class="bot-shadow"></span></span>' +
+          '</span>' +
+          '<span class="bot-companion-min" aria-hidden="true">+</span>' +
+        '</button>' +
+      '</div>';
+    document.body.appendChild(host);
+
+    var bubble = host.querySelector('[data-companion-bubble]');
+    var btn = host.querySelector('[data-companion-toggle]');
+    var min = false;
+    try { min = localStorage.getItem(MIN_KEY) === '1'; } catch (e) {}
+    var hideTimer = null;
+    var currentMsg = '';
+
+    function pageMsg() {
+      var p = window.location.pathname || '';
+      if (/privacy/i.test(p)) return 'Data Anda kami jaga. 🔒';
+      if (/terms/i.test(p)) return 'Syarat & ketentuan ada di sini.';
+      if (/404/i.test(p)) return 'Halamannya tak ditemukan 🤖';
+      return 'Ada yang bisa dibantu?';
+    }
+
+    function say(text) {
+      if (min || !bubble || text === currentMsg) return;
+      currentMsg = text;
+      bubble.textContent = text;
+      bubble.classList.add('is-on');
+      if (hideTimer) clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () { bubble.classList.remove('is-on'); }, 4600);
+    }
+
+    function setMin(v, quiet) {
+      min = v;
+      host.classList.toggle('is-min', v);
+      btn.setAttribute('aria-expanded', v ? 'false' : 'true');
+      btn.setAttribute('aria-label', v ? 'Tampilkan robot pendamping' : 'Sembunyikan robot pendamping');
+      try { localStorage.setItem(MIN_KEY, v ? '1' : '0'); } catch (e) {}
+      if (!v && !quiet) { currentMsg = ''; say(pageMsg()); }
+    }
+
+    setMin(min, true);
+    if (!min) setTimeout(function () {
+      if (!min && !currentMsg) say(document.getElementById('hero') ? MSG.hero : pageMsg());
+    }, 900);
+
+    btn.addEventListener('click', function () {
+      if (!min && bubble) bubble.classList.remove('is-on');
+      setMin(!min);
+    });
+
+    /* pesan mengikuti section yang sedang terlihat */
+    var ids = ['hero', 'layanan', 'portofolio', 'harga', 'proses', 'kenapa', 'testimoni', 'faq', 'kontak'];
+    var els = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    if (els.length && 'IntersectionObserver' in window) {
+      var ratios = {};
+      var sio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          ratios[en.target.id] = en.isIntersecting ? en.intersectionRatio : 0;
+        });
+        var bestId = null, best = 0;
+        ids.forEach(function (id) {
+          var r = ratios[id] || 0;
+          if (r > best) { best = r; bestId = id; }
+        });
+        if (bestId && MSG[bestId]) say(MSG[bestId]);
+      }, { threshold: [0, 0.2, 0.4, 0.6, 0.8] });
+      els.forEach(function (el) { sio.observe(el); });
+    }
+
+    /* reaksi kecil pada interaksi pengunjung */
+    document.addEventListener('click', function (e) {
+      if (min || !e.target || !e.target.closest) return;
+      var t = e.target;
+      if (t.closest('[data-theme-toggle]')) {
+        say(root.getAttribute('data-theme') === 'dark' ? 'Mode terang aktif ☀️' : 'Mode gelap aktif 🌙');
+        return;
+      }
+      var tab = t.closest('[data-tab]');
+      if (tab) {
+        var label = tab.querySelector('.ptab-t b');
+        say(label ? label.textContent + ' — pilih paketnya!' : 'Pilih paket yang cocok.');
+        return;
+      }
+      if (t.closest('.faq-list summary')) { say('Jawabannya terbuka 👍'); return; }
+      if (t.closest('[data-wa]')) say('Kami balas lewat WhatsApp 🤝');
+    });
+  })();
+
   /* ───────────── 1. Theme toggle (light / dark) ───────────── */
   var THEME_KEY = 'falcon-theme';
   var metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -77,10 +220,7 @@
     window.addEventListener('resize', function () { if (window.innerWidth > 1024) closeMenu(); });
   }
 
-  /* ───────────── 3. Header solid + scroll progress + WA float ───────────── */
-  var progress = document.querySelector('.progress');
-  var bar = document.querySelector('[data-progress]');
-  var head = document.querySelector('[data-progress-head]');
+  /* ───────────── 3. Header solid + WA float ───────────── */
   var waFloat = document.querySelector('[data-wa-float]');
   var ticking = false;
 
@@ -88,17 +228,6 @@
     var y = window.scrollY || document.documentElement.scrollTop;
     if (hd) hd.classList.toggle('is-solid', y > 12);
     if (waFloat) waFloat.classList.toggle('on', y > window.innerHeight * 0.6);
-
-    if (bar) {
-      var docH = document.documentElement.scrollHeight - window.innerHeight;
-      var p = docH > 0 ? Math.min(y / docH, 1) : 0;
-      var pct = (p * 100).toFixed(2) + '%';
-      bar.style.width = pct;
-      if (head) {
-        head.style.left = pct;
-        if (progress) progress.classList.toggle('is-on', y > 40);
-      }
-    }
     ticking = false;
   }
 
@@ -279,6 +408,7 @@
       var prev = index;
       index = (next + slides.length) % slides.length;
       render(prev);
+      notifySlide(index);
     }
 
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
@@ -347,26 +477,35 @@
 
   /* ───────────── 10. Maskot robot: mata mengikuti kursor ───────────── */
   (function () {
-      var bot = document.querySelector('[data-bot]');
-      if (!bot || rm.matches) return;
-      var eyes = bot.querySelector('.bot-eyes');
-      var bubble = bot.querySelector('[data-bot-bubble]');
+      var bots = [];
+      document.querySelectorAll('[data-bot]').forEach(function (bot) {
+        var eyes = bot.querySelector('.bot-eyes');
+        if (eyes) bots.push({ bot: bot, eyes: eyes });
+      });
+      if (!bots.length || rm.matches) return;
+
+      var heroBubble = null;
+      bots.forEach(function (o) {
+        var b = o.bot.querySelector('[data-bot-bubble]');
+        if (b) heroBubble = b;
+      });
       var hero = document.getElementById('hero');
-      if (!eyes) return;
 
       var ticking = false;
       var px = 0, py = 0;
 
       function apply() {
         ticking = false;
-        var r = bot.getBoundingClientRect();
-        if (!r.width) return;
-        var cx = r.left + r.width / 2;
-        var cy = r.top + r.height * 0.42;
-        var dx = Math.max(-1, Math.min(1, (px - cx) / 260));
-        var dy = Math.max(-1, Math.min(1, (py - cy) / 260));
-        eyes.style.setProperty('--eye-x', (dx * 5).toFixed(2) + 'px');
-        eyes.style.setProperty('--eye-y', (dy * 4).toFixed(2) + 'px');
+        bots.forEach(function (o) {
+          var r = o.bot.getBoundingClientRect();
+          if (!r.width) return;
+          var cx = r.left + r.width / 2;
+          var cy = r.top + r.height * 0.42;
+          var dx = Math.max(-1, Math.min(1, (px - cx) / 260));
+          var dy = Math.max(-1, Math.min(1, (py - cy) / 260));
+          o.eyes.style.setProperty('--eye-x', (dx * 5).toFixed(2) + 'px');
+          o.eyes.style.setProperty('--eye-y', (dy * 4).toFixed(2) + 'px');
+        });
       }
 
       window.addEventListener('pointermove', function (e) {
@@ -374,13 +513,13 @@
         if (!ticking) { ticking = true; requestAnimationFrame(apply); }
       }, { passive: true });
 
-      /* balon sapaan: muncul sekali saat hero terlihat, hilang setelah 5 detik */
-      if (bubble && hero && 'IntersectionObserver' in window) {
+      /* balon sapaan hero: muncul sekali saat hero terlihat */
+      if (heroBubble && hero && 'IntersectionObserver' in window) {
         var bo = new IntersectionObserver(function (entries) {
           entries.forEach(function (en) {
             if (en.isIntersecting) {
-              setTimeout(function () { bubble.classList.add('is-on'); }, 900);
-              setTimeout(function () { bubble.classList.remove('is-on'); }, 6200);
+              setTimeout(function () { heroBubble.classList.add('is-on'); }, 900);
+              setTimeout(function () { heroBubble.classList.remove('is-on'); }, 6200);
               bo.disconnect();
             }
           });
@@ -389,60 +528,23 @@
       }
   })();
 
-  /* ───────────── 11. Maskot robot merespon slide carousel ───────────── */
+  /* ───────────── 11. Robot merespon slide carousel ───────────── */
+  /* Berlangganan lewat notifySlide() dari carousel, bukan MutationObserver:
+     pergantian slide hanya mengubah class, bukan childList. */
   (function () {
-      var carousel = document.querySelector('[data-carousel]');
-      var bot = document.querySelector('[data-bot]');
-      if (!carousel || !bot || rm.matches) return;
+      if (rm.matches || !slideWatchers) return;
+      var bots = Array.prototype.slice.call(document.querySelectorAll('[data-bot]'));
+      if (!bots.length) return;
 
-      var slides = Array.prototype.slice.call(carousel.querySelectorAll('.car-slide'));
-      if (slides.length < 2) return;
-
-      /* class responsif: saat slide aktif, robot memberi indikasi */
-      function reactToSlide(index) {
-        bot.classList.add('bot-react');
-        /* hapus class setelah animasi selesai */
-        setTimeout(function () { bot.classList.remove('bot-react'); }, 800);
-      }
-
-      /* hook ke fungsi render carousel */
-      var _render = null;
-      var intervalId = null;
-
-      /* override go() untuk tangkap slide change */
-      var _oldGo = null;
-      var carouselRoot = carousel;
-
-      /* pasang observer ke slide changes */
-      var ro = new MutationObserver(function (mutations) {
-        /* cek apakah ada slide yang aktif */
-        var active = carouselRoot.querySelector('.car-slide.is-active');
-        if (!active) return;
-        var idx = Array.from(slides).indexOf(active);
-        if (idx >= 0) {
-          reactToSlide(idx);
-        }
-      });
-
-      ro.observe(carouselRoot, { childList: true, subtree: true });
-
-      /* juga hook ke tombol navigasi */
-      var btnPrev = carouselRoot.querySelector('[data-car-prev]');
-      var btnNext = carouselRoot.querySelector('[data-car-next]');
-      var btnToggle = carouselRoot.querySelector('[data-car-toggle]');
-
-      if (btnPrev) {
-        btnPrev.addEventListener('click', function () { reactToSlide((slides.indexOf(carouselRoot.querySelector('.car-slide.is-active')) - 1 + slides.length) % slides.length); });
-      }
-      if (btnNext) {
-        btnNext.addEventListener('click', function () { reactToSlide((slides.indexOf(carouselRoot.querySelector('.car-slide.is-active')) + 1) % slides.length); });
-      }
-      if (btnToggle) {
-        btnToggle.addEventListener('click', function () {
-          var wasPlaying = btnToggle.getAttribute('aria-pressed') === 'false';
-          btnToggle.setAttribute('aria-pressed', String(!wasPlaying));
+      var timers = [];
+      function reactToSlide() {
+        bots.forEach(function (bot, i) {
+          bot.classList.add('bot-react');
+          if (timers[i]) clearTimeout(timers[i]);
+          timers[i] = setTimeout(function () { bot.classList.remove('bot-react'); }, 800);
         });
       }
+      slideWatchers.push(reactToSlide);
   })();
 
 })();

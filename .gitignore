@@ -1,6 +1,7 @@
 node_modules/
 *.log
 .DS_Store
+.firebase/
 
 # Folder kerja lokal (referensi & screenshot QA) — tidak ikut deploy
 .nephis-ref/

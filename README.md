@@ -36,6 +36,10 @@ Motif visual: blok lime penanda di akhir headline hero, pill dengan titik lime, 
 Tombol tema di header (dan di menu mobile) mengganti seluruh token lewat atribut `data-theme` pada `<html>`.
 Pilihan disimpan di `localStorage` (`falcon-theme`) dan diterapkan **sebelum** paint oleh skrip inline di `<head>`   tidak ada kilatan putih saat memuat halaman gelap.
 
+### Robot pendamping
+
+Maskot robot hadir di semua halaman sebagai elemen `position: fixed` di pojok kanan bawah (di atas tombol WhatsApp). Robot disuntik oleh `js/main.js`, jadi markup tidak perlu diduplikasi di `index.html`, `privacy.html`, `terms.html`, dan `404.html`. Bubble pesannya mengikuti section yang sedang dilihat (`IntersectionObserver`) dan bereaksi saat ganti tema, pilih tab harga, buka FAQ, atau klik CTA WhatsApp. Status minimize disimpan di `localStorage` (`falcon-bot-min`). Tombol pendamping punya `aria-label`/`aria-expanded`, dan seluruh animasi mati pada `prefers-reduced-motion`.
+
 ## Bagian halaman
 
 1. **Hero**   headline + blok lime, CTA WhatsApp, 4 statistik animasi

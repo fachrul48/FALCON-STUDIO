@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 72" role="img" aria-label="Falcon Studio logo">
+  <title>Falcon Studio — Logo (untuk latar terang)</title>
+  <!-- mark -->
+  <rect x="0" y="8" width="56" height="56" rx="16" fill="#0d0d0d"/>
+  <g transform="translate(10 18) scale(1.5)">
+    <path d="M12 2.5 21.5 21h-6.4L12 14.6 8.9 21H2.5L12 2.5Z" fill="#bff549"/>
+  </g>
+  <!-- wordmark -->
+  <text x="72" y="38" font-family="Montserrat, Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="-0.03em" fill="#0d0d0d">Falcon Studio</text>
+  <text x="73" y="58" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500" letter-spacing="2.2" fill="#6b7280">WEB · SISTEM · INFRA</text>
+</svg>

@@ -89,8 +89,6 @@ d.text((M, 470), "Website, sistem, arsitektur & infrastruktur — dibangun presi
 # ── footer bar
 d.line([(M, 540), (W - M, 540)], fill=(255, 255, 255, 34), width=1)
 d.text((M, 562), "falconstudio.id", font=f_mono, fill=LIME)
-d.text((W - M - d.textlength("Kendari, Sulawesi Tenggara", font=f_mono), 562),
-       "Kendari, Sulawesi Tenggara", font=f_mono, fill=GREY)
 
 # ── self-check: pastikan tidak ada teks yang melampaui margin kanan
 def check(text, fnt, x, limit=W - 60):

@@ -306,25 +306,6 @@ a.c2:hover, .c2.hov:hover {
 .textlink:hover { text-decoration: underline 1px; text-underline-offset: 4px; }
 .textlink:hover .ic { transform: translateX(3px); }
 
-/* ═══════════════ SCROLL PROGRESS ═══════════════ */
-.progress {
-  position: fixed; inset: 0 0 auto 0; z-index: 60;
-  height: 2px; pointer-events: none;
-}
-.progress-bar {
-  height: 100%; width: 0;
-  background: linear-gradient(90deg, var(--prog-a), var(--prog-b), var(--prog-c));
-}
-.progress-head {
-  position: absolute; top: -2px; left: 0;
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--prog-c);
-  box-shadow: 0 0 10px 2px var(--prog-a);
-  opacity: 0; transform: translateX(-3px);
-  transition: opacity .3s;
-}
-.progress.is-on .progress-head { opacity: 1; }
-
 /* ═══════════════ HEADER ═══════════════ */
 .hd {
   position: sticky; top: 0; z-index: 50;
@@ -1390,3 +1371,82 @@ html.no-js .menu-btn { display: none; }
 .err-wrap h1 { margin-top: 14px; font-size: clamp(24px, 3.4vw, 38px); }
 .err-wrap p { margin-top: 16px; max-width: 46ch; font-size: 16px; color: var(--soft); }
 .err-wrap .cta-actions { margin-top: 28px; justify-content: center; }
+
+/* ═══════════════ Robot pendamping (global) ═══════════════ */
+.bot-companion {
+  position: fixed;
+  right: 24px;
+  bottom: 88px;
+  z-index: 45;
+  pointer-events: none;
+  transition: opacity .3s var(--ease), transform .35s var(--ease);
+}
+.bot-companion-inner { position: relative; }
+.bot-companion-btn {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.bot-companion-btn .bot { width: 74px; pointer-events: none; }
+.bot-companion-btn:focus-visible { outline: 2px solid var(--mark); outline-offset: 4px; }
+
+/* bubble kontekstual: di atas robot, rata kanan */
+.bot-companion .bot-bubble {
+  left: auto;
+  right: 0;
+  bottom: calc(100% + 10px);
+  transform: translateY(8px);
+  max-width: min(230px, calc(100vw - 44px));
+  white-space: normal;
+  line-height: 1.4;
+  text-align: right;
+  pointer-events: none;
+}
+.bot-companion .bot-bubble.is-on { transform: translateY(0); }
+.bot-companion .bot-bubble::after { left: auto; right: 22px; }
+
+/* tombol minimize / restore */
+.bot-companion-min {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--fg);
+  font: 700 20px/1 var(--mono);
+  box-shadow: var(--pop-shadow);
+}
+.bot-companion.is-min .bot,
+.bot-companion.is-min .bot-bubble { display: none; }
+.bot-companion.is-min .bot-companion-min { display: grid; }
+.bot-companion.is-min .bot-companion-btn { width: 44px; height: 44px; }
+
+@media (min-width: 900px) {
+  .bot-companion { right: 32px; bottom: 92px; }
+  .bot-companion-btn,
+  .bot-companion-btn .bot { width: 84px; }
+  .bot-companion-btn { height: 84px; }
+}
+
+@media (max-width: 760px) {
+  .bot-companion { right: 12px; bottom: 80px; }
+  .bot-companion-btn,
+  .bot-companion-btn .bot { width: 58px; }
+  .bot-companion-btn { height: 58px; }
+  .bot-companion .bot-bubble { display: block; font-size: 9.5px; padding: 5px 8px; }
+  .bot-companion.is-min .bot-companion-btn { width: 40px; height: 40px; }
+}
+
+/* layar sangat sempit: robot hero disembunyikan, pendamping tetap tampil */
+@media (max-width: 380px) {
+  .bot-companion .bot { display: block; }
+}
