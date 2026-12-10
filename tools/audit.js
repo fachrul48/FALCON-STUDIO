@@ -46,7 +46,7 @@ const path = require('path');
         if (!txt || txt.length < 2) return;
         const cs = getComputedStyle(el);
         if (cs.visibility === 'hidden' || cs.display === 'none') return;
-        // lewati elemen dekoratif (aria-hidden) — bukan konten yang dibaca AT
+        // lewati elemen dekoratif (aria-hidden)   bukan konten yang dibaca AT
         let anc = el, hidden = false;
         while (anc && anc !== document.body) {
           if (anc.getAttribute && anc.getAttribute('aria-hidden') === 'true') { hidden = true; break; }

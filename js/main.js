@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════
-   FALCON STUDIO — main.js
+   FALCON STUDIO   main.js
    Vanilla, tanpa dependensi. Semua fitur punya fallback tanpa JS.
    ═══════════════════════════════════════════════════════════════════ */
 (function () {
@@ -229,5 +229,220 @@
       faqDetails.forEach(function (other) { if (other !== d) other.open = false; });
     });
   });
+
+  /* ───────────── 9. Carousel hero ───────────── */
+  (function () {
+    var root_ = document.querySelector('[data-carousel]');
+    if (!root_) return;
+
+    var slides = Array.prototype.slice.call(root_.querySelectorAll('.car-slide'));
+    var dotsBox = root_.querySelector('[data-car-stage]');
+    var dotsWrap = root_.querySelector('[data-car-dots]');
+    var btnPrev = root_.querySelector('[data-car-prev]');
+    var btnNext = root_.querySelector('[data-car-next]');
+    var btnToggle = root_.querySelector('[data-car-toggle]');
+    if (slides.length < 2) return;
+
+    var DELAY = 5200;
+    var index = 0;
+    var timer = null;
+    var userPaused = rm.matches;   /* hormati prefers-reduced-motion sejak awal */
+    var hovering = false;
+    var focused = false;
+
+    /* dots */
+    var dots = slides.map(function (_, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'car-dot';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-label', 'Proyek ' + (i + 1) + ' dari ' + slides.length);
+      b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      b.addEventListener('click', function () { go(i); restart(); });
+      if (dotsWrap) dotsWrap.appendChild(b);
+      return b;
+    });
+
+    function render(prev) {
+      slides.forEach(function (s, i) {
+        s.classList.toggle('is-active', i === index);
+        s.classList.toggle('is-prev', i === prev);
+        s.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+      });
+      dots.forEach(function (d, i) {
+        d.setAttribute('aria-selected', i === index ? 'true' : 'false');
+        d.tabIndex = i === index ? 0 : -1;
+      });
+    }
+
+    function go(next) {
+      var prev = index;
+      index = (next + slides.length) % slides.length;
+      render(prev);
+    }
+
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+    function start() {
+      stop();
+      if (userPaused || hovering || focused || document.hidden) return;
+      timer = setInterval(function () { go(index + 1); }, DELAY);
+    }
+
+    function restart() { start(); }
+
+    render(-1);
+    start();
+
+    if (btnPrev) btnPrev.addEventListener('click', function () { go(index - 1); restart(); });
+    if (btnNext) btnNext.addEventListener('click', function () { go(index + 1); restart(); });
+
+    if (btnToggle) {
+      btnToggle.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+      btnToggle.addEventListener('click', function () {
+        userPaused = !userPaused;
+        btnToggle.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+        btnToggle.setAttribute('aria-label', userPaused ? 'Lanjutkan animasi otomatis' : 'Jeda animasi otomatis');
+        restart();
+      });
+    }
+
+    /* jeda saat hover / fokus keyboard / tab tidak aktif */
+    root_.addEventListener('mouseenter', function () { hovering = true; stop(); });
+    root_.addEventListener('mouseleave', function () { hovering = false; start(); });
+    root_.addEventListener('focusin', function () { focused = true; stop(); });
+    root_.addEventListener('focusout', function () { focused = false; start(); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop(); else start();
+    });
+
+    /* navigasi keyboard */
+    root_.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); restart(); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); restart(); }
+    });
+
+    /* geser / swipe di layar sentuh */
+    var x0 = null;
+    var stage = root_.querySelector('[data-car-stage]') || root_;
+    stage.addEventListener('touchstart', function (e) {
+      x0 = e.touches[0].clientX;
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) { go(index + (dx < 0 ? 1 : -1)); restart(); }
+      x0 = null;
+    }, { passive: true });
+
+    /* hormati perubahan setting OS secara live */
+    if (rm.addEventListener) {
+      rm.addEventListener('change', function (e) {
+        userPaused = e.matches;
+        if (btnToggle) btnToggle.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+        restart();
+      });
+    }
+  })();
+
+  /* ───────────── 10. Maskot robot: mata mengikuti kursor ───────────── */
+  (function () {
+      var bot = document.querySelector('[data-bot]');
+      if (!bot || rm.matches) return;
+      var eyes = bot.querySelector('.bot-eyes');
+      var bubble = bot.querySelector('[data-bot-bubble]');
+      var hero = document.getElementById('hero');
+      if (!eyes) return;
+
+      var ticking = false;
+      var px = 0, py = 0;
+
+      function apply() {
+        ticking = false;
+        var r = bot.getBoundingClientRect();
+        if (!r.width) return;
+        var cx = r.left + r.width / 2;
+        var cy = r.top + r.height * 0.42;
+        var dx = Math.max(-1, Math.min(1, (px - cx) / 260));
+        var dy = Math.max(-1, Math.min(1, (py - cy) / 260));
+        eyes.style.setProperty('--eye-x', (dx * 5).toFixed(2) + 'px');
+        eyes.style.setProperty('--eye-y', (dy * 4).toFixed(2) + 'px');
+      }
+
+      window.addEventListener('pointermove', function (e) {
+        px = e.clientX; py = e.clientY;
+        if (!ticking) { ticking = true; requestAnimationFrame(apply); }
+      }, { passive: true });
+
+      /* balon sapaan: muncul sekali saat hero terlihat, hilang setelah 5 detik */
+      if (bubble && hero && 'IntersectionObserver' in window) {
+        var bo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              setTimeout(function () { bubble.classList.add('is-on'); }, 900);
+              setTimeout(function () { bubble.classList.remove('is-on'); }, 6200);
+              bo.disconnect();
+            }
+          });
+        }, { threshold: 0.35 });
+        bo.observe(hero);
+      }
+  })();
+
+  /* ───────────── 11. Maskot robot merespon slide carousel ───────────── */
+  (function () {
+      var carousel = document.querySelector('[data-carousel]');
+      var bot = document.querySelector('[data-bot]');
+      if (!carousel || !bot || rm.matches) return;
+
+      var slides = Array.prototype.slice.call(carousel.querySelectorAll('.car-slide'));
+      if (slides.length < 2) return;
+
+      /* class responsif: saat slide aktif, robot memberi indikasi */
+      function reactToSlide(index) {
+        bot.classList.add('bot-react');
+        /* hapus class setelah animasi selesai */
+        setTimeout(function () { bot.classList.remove('bot-react'); }, 800);
+      }
+
+      /* hook ke fungsi render carousel */
+      var _render = null;
+      var intervalId = null;
+
+      /* override go() untuk tangkap slide change */
+      var _oldGo = null;
+      var carouselRoot = carousel;
+
+      /* pasang observer ke slide changes */
+      var ro = new MutationObserver(function (mutations) {
+        /* cek apakah ada slide yang aktif */
+        var active = carouselRoot.querySelector('.car-slide.is-active');
+        if (!active) return;
+        var idx = Array.from(slides).indexOf(active);
+        if (idx >= 0) {
+          reactToSlide(idx);
+        }
+      });
+
+      ro.observe(carouselRoot, { childList: true, subtree: true });
+
+      /* juga hook ke tombol navigasi */
+      var btnPrev = carouselRoot.querySelector('[data-car-prev]');
+      var btnNext = carouselRoot.querySelector('[data-car-next]');
+      var btnToggle = carouselRoot.querySelector('[data-car-toggle]');
+
+      if (btnPrev) {
+        btnPrev.addEventListener('click', function () { reactToSlide((slides.indexOf(carouselRoot.querySelector('.car-slide.is-active')) - 1 + slides.length) % slides.length); });
+      }
+      if (btnNext) {
+        btnNext.addEventListener('click', function () { reactToSlide((slides.indexOf(carouselRoot.querySelector('.car-slide.is-active')) + 1) % slides.length); });
+      }
+      if (btnToggle) {
+        btnToggle.addEventListener('click', function () {
+          var wasPlaying = btnToggle.getAttribute('aria-pressed') === 'false';
+          btnToggle.setAttribute('aria-pressed', String(!wasPlaying));
+        });
+      }
+  })();
 
 })();

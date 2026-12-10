@@ -1,20 +1,20 @@
-# Falcon Studio — Website Company Profile
+# Falcon Studio   Website Company Profile
 
 Situs statis premium untuk agensi Falcon Studio: website, sistem internal, arsitektur software, dan infrastruktur server.
-Tanpa build step, tanpa framework — buka `index.html` langsung di browser, atau host di mana saja (Netlify, Vercel, GitHub Pages, Nginx).
+Tanpa build step, tanpa framework   buka `index.html` langsung di browser, atau host di mana saja (Netlify, Vercel, GitHub Pages, Nginx).
 
 ## Struktur
 
 ```
-index.html        — beranda (hero, layanan, portofolio, harga, proses, kenapa kami, tim, testimoni, FAQ, CTA)
-privacy.html      — kebijakan privasi
-terms.html        — ketentuan layanan
-404.html          — halaman error bermerek
-favicon.svg       — ikon situs
-og-image.png      — gambar pratinjau sosial (1200×630)
-css/style.css     — design system: token, layout, komponen, animasi
-js/main.js        — tema, menu mobile, tab harga, scroll progress, reveal, counter
-tools/            — generator OG image + skrip verifikasi Playwright
+index.html          beranda (hero, layanan, portofolio, harga, proses, kenapa kami, tim, testimoni, FAQ, CTA)
+privacy.html        kebijakan privasi
+terms.html          ketentuan layanan
+404.html            halaman error bermerek
+favicon.svg         ikon situs
+og-image.png        gambar pratinjau sosial (1200×630)
+css/style.css       design system: token, layout, komponen, animasi
+js/main.js          tema, menu mobile, tab harga, scroll progress, reveal, counter
+tools/              generator OG image + skrip verifikasi Playwright
 ```
 
 ## Design system
@@ -34,22 +34,22 @@ Motif visual: blok lime penanda di akhir headline hero, pill dengan titik lime, 
 ### Tema terang & gelap
 
 Tombol tema di header (dan di menu mobile) mengganti seluruh token lewat atribut `data-theme` pada `<html>`.
-Pilihan disimpan di `localStorage` (`falcon-theme`) dan diterapkan **sebelum** paint oleh skrip inline di `<head>` — tidak ada kilatan putih saat memuat halaman gelap.
+Pilihan disimpan di `localStorage` (`falcon-theme`) dan diterapkan **sebelum** paint oleh skrip inline di `<head>`   tidak ada kilatan putih saat memuat halaman gelap.
 
 ## Bagian halaman
 
-1. **Hero** — headline + blok lime, CTA WhatsApp, 4 statistik animasi
-2. **Marquee klien** — logo teks berjalan, berhenti saat hover
-3. **Layanan** — 4 kartu layanan dengan daftar fitur
-4. **Portofolio** — 6 kartu dengan mockup browser dekoratif
-5. **Harga** — 6 tab jenis layanan × 2 paket (Basic / Premium), paket unggulan bertema gelap
-6. **Cara Kerja** — 4 langkah bernomor
-7. **Kenapa Kami** — 6 alasan
-8. **Tim** — 4 anggota
-9. **Testimoni** — 3 kutipan
-10. **FAQ** — accordion (satu terbuka sekaligus)
-11. **CTA** — panel gelap dengan glow lime
-12. **Footer** — navigasi, kontak, sosial, legal
+1. **Hero**   headline + blok lime, CTA WhatsApp, 4 statistik animasi
+2. **Marquee klien**   logo teks berjalan, berhenti saat hover
+3. **Layanan**   4 kartu layanan dengan daftar fitur
+4. **Portofolio**   6 kartu dengan mockup browser dekoratif
+5. **Harga**   6 tab jenis layanan × 2 paket (Basic / Premium), paket unggulan bertema gelap
+6. **Cara Kerja**   4 langkah bernomor
+7. **Kenapa Kami**   6 alasan
+8. **Tim**   4 anggota
+9. **Testimoni**   3 kutipan
+10. **FAQ**   accordion (satu terbuka sekaligus)
+11. **CTA**   panel gelap dengan glow lime
+12. **Footer**   navigasi, kontak, sosial, legal
 
 ## Aksesibilitas
 
@@ -64,7 +64,7 @@ Pilihan disimpan di `localStorage` (`falcon-theme`) dan diterapkan **sebelum** p
 
 - HTML + CSS + JS ≈ 130 KB sebelum gzip, tanpa gambar raster di halaman.
 - Hanya dua keluarga font (Montserrat, JetBrains Mono) via Google Fonts dengan `preconnect`.
-- Mockup portofolio dibuat dengan CSS, bukan gambar — nol permintaan tambahan.
+- Mockup portofolio dibuat dengan CSS, bukan gambar   nol permintaan tambahan.
 - Animasi memakai `transform`/`opacity` dan `IntersectionObserver`; listener scroll di-throttle dengan `requestAnimationFrame`.
 
 ## Verifikasi
@@ -78,11 +78,11 @@ node tools/shoot.js    # screenshot ke .shots/
 py tools/make_og_image.py
 ```
 
-Hasil terakhir: **semua lolos** — 0 console error, 0 horizontal scroll, 0 link mati, 0 pelanggaran kontras.
+Hasil terakhir: **semua lolos**   0 console error, 0 horizontal scroll, 0 link mati, 0 pelanggaran kontras.
 
 ## Deploy
 
-Situs ini statis murni — tidak ada build step. Konfigurasi header/cache/security sudah siap di `netlify.toml` dan `vercel.json`.
+Situs ini statis murni   tidak ada build step. Konfigurasi header/cache/security sudah siap di `netlify.toml` dan `vercel.json`.
 
 ### Netlify (drag-drop, tanpa Git)
 
@@ -101,7 +101,7 @@ Situs ini statis murni — tidak ada build step. Konfigurasi header/cache/securi
 
 ### Domain falconstudio.id
 
-Belum di-connect — dilakukan setelah situs live:
+Belum di-connect   dilakukan setelah situs live:
 
 - **Netlify**: Site configuration → Domain management → Add domain `falconstudio.id` (+ `www`), lalu tambahkan record DNS sesuai instruksi Netlify.
 - **Vercel**: Project → Settings → Domains → tambahkan `falconstudio.id`, arahkan DNS sesuai petunjuk.

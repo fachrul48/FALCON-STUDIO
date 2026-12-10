@@ -1,4 +1,4 @@
-# QA Report — Falcon Studio
+# QA Report   Falcon Studio
 
 Tanggal: 9 Desember 2026 · Cakupan: `index.html`, `privacy.html`, `terms.html`, `404.html`
 
