@@ -1229,7 +1229,6 @@ a.c2:hover, .c2.hov:hover {
 
 @media (max-width: 1024px) {
   .links { display: none; }
-  .hd-right .round { display: none; }
   .menu-btn { display: inline-flex; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
