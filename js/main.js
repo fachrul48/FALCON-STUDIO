@@ -547,4 +547,24 @@
       slideWatchers.push(reactToSlide);
   })();
 
+  /* ───────────── 12. Mockup 3D (portofolio & carousel) mengikuti kursor ───────────── */
+  (function () {
+    if (rm.matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    document.querySelectorAll('.pf, .car-slide').forEach(function (card) {
+      var scene = card.querySelector('.dv-scene');
+      if (!scene) return;
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        scene.style.setProperty('--dv-ry', (x * 26).toFixed(1) + 'deg');
+        scene.style.setProperty('--dv-rx', (-y * 12).toFixed(1) + 'deg');
+      }, { passive: true });
+      card.addEventListener('pointerleave', function () {
+        scene.style.removeProperty('--dv-ry');
+        scene.style.removeProperty('--dv-rx');
+      });
+    });
+  })();
+
 })();

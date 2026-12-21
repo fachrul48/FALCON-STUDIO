@@ -882,6 +882,88 @@ a.c2:hover, .c2.hov:hover {
 }
 .pf:hover .pf-go { background: var(--cta-bg); color: var(--cta-fg); border-color: transparent; transform: rotate(-45deg); }
 
+/* ── Mockup perangkat 3D (laptop + HP)   docs: docs/design-system/device-mockup-3d.md ── */
+.pf-media.has-dv { padding: 0; container-type: inline-size; }
+.dv { position: absolute; inset: 0; perspective: 220cqw; }
+.dv-float, .dv-scene { position: absolute; inset: 0; transform-style: preserve-3d; }
+.dv-float { animation: dv-sway 7s ease-in-out infinite alternate; }
+.dv-scene {
+  transform: rotateX(calc(-9deg + var(--dv-rx, 0deg))) rotateY(calc(-12deg + var(--dv-ry, 0deg)));
+  transition: transform .5s var(--ease);
+}
+.dv-laptop { position: absolute; left: 8%; top: 13%; width: 74%; transform-style: preserve-3d; }
+.dv-lid {
+  position: relative;
+  aspect-ratio: 619 / 388;
+  padding: 1.1cqw;
+  border-radius: 2.4cqw 2.4cqw .6cqw .6cqw;
+  background: #0b0b0d;
+  box-shadow: 0 0 0 1px #6f737a;
+  transform-origin: 50% 100%;
+  transition: transform 1.1s var(--ease) .25s;
+}
+.js-rv .rv:not(.in) .dv-lid { transform: rotateX(-82deg); }
+.dv-lid img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 1.2cqw 1.2cqw 0 0; }
+.dv-deck {
+  position: absolute; top: 100%; left: -4%;
+  width: 108%; height: 17cqw;
+  border-radius: 0 0 2.4cqw 2.4cqw;
+  background:
+    linear-gradient(#0000 62%, #0000001f 62% 92%, #0000 92%) 50% 0 / 34% 100% no-repeat,
+    repeating-linear-gradient(90deg, #1d1f23 0 4.4%, #0000 4.4% 5.4%) 50% 1.6cqw / 86% 7cqw no-repeat,
+    linear-gradient(#aeb2b9, #dfe2e6);
+  transform-origin: 50% 0;
+  transform: rotateX(80deg);
+}
+.dv-lip {
+  position: absolute; top: 100%; left: -4%;
+  width: 108%; height: 1.8cqw;
+  border-radius: 0 0 3cqw 3cqw;
+  background: linear-gradient(#e4e6ea, #8b8f97);
+  transform: translateZ(16.7cqw) translateY(2.9cqw);
+}
+.dv-phone {
+  position: absolute; right: 7%; bottom: 9%;
+  width: 21%; aspect-ratio: 214 / 465;
+  padding: .8cqw;
+  border-radius: 4cqw;
+  background: #0b0b0d;
+  box-shadow: 0 0 0 1px #9a9ea6, -3cqw 3cqw 6cqw -1cqw #00000080;
+  transform: translateZ(20cqw);
+  animation: dv-phone 4.5s ease-in-out infinite alternate;
+}
+.dv-phone img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 3.2cqw; }
+@keyframes dv-sway {
+  from { transform: translateY(1.2cqw) rotateY(-7deg); }
+  to   { transform: translateY(-1.2cqw) rotateY(9deg); }
+}
+@keyframes dv-phone {
+  from { transform: translate3d(0, 1.4cqw, 20cqw); }
+  to   { transform: translate3d(0, -2.2cqw, 24cqw); }
+}
+
+/* mockup 3D di carousel hero: hanya slide aktif yang bergerak & terbuka */
+.car-card.has-dv {
+  position: relative;
+  overflow: visible;
+  min-height: 0;
+  background: none;
+  box-shadow: none;
+  container-type: size;
+}
+/* kotak 16:11 yang selalu muat di dalam kartu, supaya tidak menimpa judul */
+.car-card .dv {
+  inset: auto; left: 50%; top: 50%;
+  width: min(100cqw, 140cqh);
+  aspect-ratio: 16 / 11;
+  translate: -50% -50%;
+  container-type: inline-size;
+}
+.car-cap b { white-space: nowrap; }
+.car-cap span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.js-rv .car-slide:not(.is-active) .dv-lid { transform: rotateX(-82deg); }
+.car-slide:not(.is-active) :is(.dv-float, .dv-phone) { animation-play-state: paused; }
+
 .pf-all { display: flex; justify-content: center; margin-top: 44px; }
 
 /* ═══════════════ HARGA ═══════════════ */
