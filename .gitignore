@@ -11,3 +11,6 @@ package-lock.json
 package.json
 preview-*.jpg
 qa-*.js
+
+# Dokumen internal   repo ini publik
+docs/marketing/
