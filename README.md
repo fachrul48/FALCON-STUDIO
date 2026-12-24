@@ -124,6 +124,6 @@ Belum di-connect   dilakukan setelah situs live:
 ## Kustomisasi cepat
 
 - **Warna aksen**: ubah `--lime` di `:root` (`css/style.css`).
-- **Nomor WhatsApp**: cari `6285100001044` di `index.html` dan halaman lain, ganti seluruhnya.
+- **Nomor WhatsApp**: cari `6282221925533` di `index.html` dan halaman lain, ganti seluruhnya.
 - **Harga**: setiap paket ada di blok `.plan` pada bagian `#harga`; teks harga ada di `.plan-price`.
 - **Tambah portofolio**: duplikasi satu `<li>` di `.pf-grid`.
