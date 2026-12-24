@@ -512,11 +512,10 @@ a.c2:hover, .c2.hov:hover {
           mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 .marquee-track {
-  display: flex; align-items: center; gap: 56px;
-  width: max-content;
-  animation: marquee 38s linear infinite;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 14px 56px;
+  padding-inline: 24px;
 }
-.marquee:hover .marquee-track { animation-play-state: paused; }
 .marquee-track span {
   display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--sans); font-size: 15px; font-weight: 700;
@@ -527,7 +526,6 @@ a.c2:hover, .c2.hov:hover {
   content: ""; width: 6px; height: 6px; border-radius: 2px;
   background: var(--line-2); flex: none;
 }
-@keyframes marquee { to { transform: translateX(-50%); } }
 
 .marquee-label {
   font-family: var(--mono); font-size: 11px; letter-spacing: .2em;
@@ -598,8 +596,6 @@ a.c2:hover, .c2.hov:hover {
   box-shadow: 0 24px 50px -28px #0f172a66, 0 0 0 1px var(--mock-line);
 }
 .car-body { padding: 16px; display: grid; gap: 9px; align-content: start; }
-.car-body .ml { height: 8px; }
-.car-body .ml.hero-line { height: 17px; }
 
 .car-cap {
   display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
@@ -796,7 +792,7 @@ a.c2:hover, .c2.hov:hover {
 /* ═══════════════ PORTFOLIO ═══════════════ */
 .pf-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
   margin-top: 52px;
 }
@@ -824,63 +820,22 @@ a.c2:hover, .c2.hov:hover {
     linear-gradient(160deg, var(--media-b), var(--media-c));
   padding: 22px 22px 0;
 }
-/* mockup browser mini */
-.pf-mock {
-  position: relative;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 12px 12px 0 0;
-  background: var(--mock-bg);
-  box-shadow: 0 24px 50px -28px #0f172a66, 0 0 0 1px var(--mock-line);
-  transition: transform .35s var(--ease);
-}
-.pf:hover .pf-mock { transform: translateY(-6px); }
-.mock-bar {
-  display: flex; align-items: center; gap: 5px;
-  height: 26px; padding: 0 10px;
-  border-bottom: 1px solid var(--mock-line);
-  background: var(--mock-bg);
-}
-.mock-bar i { width: 6px; height: 6px; border-radius: 50%; background: var(--mock-dot); }
-.mock-url {
-  margin-left: 8px;
-  font-family: var(--mono); font-size: 9px;
-  color: var(--mock-dot);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.mock-body { padding: 14px; display: grid; gap: 8px; }
-.ml { height: 7px; border-radius: 4px; background: var(--mock-line-2); }
-.ml.w40 { width: 40%; } .ml.w55 { width: 55%; } .ml.w70 { width: 70%; } .ml.w85 { width: 85%; }
-.ml.hero-line { height: 15px; width: 78%; background: var(--mock-line-2); }
-.ml.btn-mini { height: 20px; width: 84px; border-radius: 10px; background: var(--mock-btn); }
-.mock-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 4px; }
-.mock-cols div { height: 34px; border-radius: 6px; background: var(--mock-line); }
-.pf-mock .mock-accent { background: var(--lime); height: 7px; width: 30%; border-radius: 4px; }
-
 .pf-body {
-  display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  padding: 18px 20px 20px;
+  display: flex; flex-direction: column; align-items: flex-start; flex: 1;
+  padding: 22px 24px 24px;
 }
-.pf-body h3 { font-size: 17px; }
+.pf-body h3 { font-size: 20px; }
 .pf-tag {
-  display: inline-flex; align-items: center; gap: 6px;
   margin-top: 6px;
-  font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .1em; line-height: 1.5;
   text-transform: uppercase; color: var(--grey);
 }
-.pf-tag.live { color: var(--mark); }
-.pf-tag.live::before {
-  content: ""; width: 5px; height: 5px; border-radius: 50%;
-  background: var(--mark); flex: none;
-}
-.pf-go {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 38px; height: 38px; flex: none;
-  border: 1px solid var(--line-2); border-radius: 50%;
-  color: var(--fg);
-  transition: transform .2s var(--ease), background-color .2s, color .2s, border-color .2s;
-}
-.pf:hover .pf-go { background: var(--cta-bg); color: var(--cta-fg); border-color: transparent; transform: rotate(-45deg); }
+.pf-desc { margin-top: 14px; font-size: 15px; line-height: 1.6; }
+.pf-feat { display: grid; gap: 8px; margin: 14px 0 20px; padding: 0; list-style: none; }
+.pf-feat li { display: flex; gap: 10px; font-size: 14px; line-height: 1.5; color: var(--grey); }
+.pf-feat svg { width: 16px; height: 16px; flex: none; margin-top: 3px; color: var(--fg); }
+.pf-note { margin: -8px 0 16px; font-size: 13px; color: var(--grey); }
+.pf-link { margin-top: auto; }
 
 /* ── Mockup perangkat 3D (laptop + HP)   docs: docs/design-system/device-mockup-3d.md ── */
 .pf-media.has-dv { padding: 0; container-type: inline-size; }
@@ -1346,7 +1301,7 @@ a.c2:hover, .c2.hov:hover {
   .cta-actions .btn { width: 100%; }
   .ft-in { grid-template-columns: 1fr; gap: 28px; padding-block: 48px 32px; }
   .ft-bar { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .marquee-track { gap: 36px; animation-duration: 26s; }
+  .marquee-track { gap: 12px 28px; }
   .faq-list summary { padding: 17px 18px; font-size: 15.5px; }
   .faq-list details p { padding: 0 18px 18px; font-size: 14.5px; }
   /* label panjang tidak boleh melebihi lebar layar 360px */
@@ -1379,8 +1334,6 @@ a.c2:hover, .c2.hov:hover {
     transition-duration: .001ms !important;
   }
   .js-rv .rv { opacity: 1; transform: none; filter: none; }
-  .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
-  .marquee { -webkit-mask-image: none; mask-image: none; }
   /* robot diam total: semua bagian statis, tanpa goyang/kedip/lambai */
   .bot-float, .bot-shadow, .bot-tip, .bot-eye, .bot-core, .bot-arm-l, .bot-arm-r { animation: none !important; }
   .bot-eyes { transform: none !important; }
